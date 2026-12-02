@@ -23,7 +23,17 @@
       "output": "server"
     },
     "plugins": [
-  "expo-router"
-]
+      "expo-router"
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "add84ec0-96a7-44d3-90ea-0abab2b3ea61"
+      }
+    }
   }
 }
