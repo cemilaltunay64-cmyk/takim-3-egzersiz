@@ -17,13 +17,19 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.cemil5500.uygulama"
     },
     "web": {
       "output": "server"
     },
     "plugins": [
-      "expo-router"
+      [
+        "expo-router",
+        {
+          "origin": "https://takim-3-egzersiz.expo.app/"
+        }
+      ]
     ],
     "extra": {
       "router": {

@@ -23,7 +23,7 @@
       "output": "server"
     },
     "plugins": [
-  "expo-router"
+  ["expo-router", { "origin": "https://takim-3-egzersiz.expo.app/" }]
 ]
   }
 }
