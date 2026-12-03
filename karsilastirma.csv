@@ -1,0 +1,26 @@
+no,tur,gemini_v1_puan,gemini_v1_sure_sn,gemini_v2_puan,claude_model,claude_puan,claude_sure_sn,not
+1,normal,2,0.6,,Claude Opus 5.5,2,,
+2,normal,2,0.5,,Claude Opus 5.5,2,,
+3,normal,2,0.8,,Claude Opus 5.5,2,,
+4,normal,2,0.7,,Claude Opus 5.5,2,,
+5,normal,2,0.7,,Claude Opus 5.5,2,,
+6,normal,2,0.6,,Claude Opus 5.5,2,,
+7,normal,1,0.8,,Claude Opus 5.5,1,,Uygulama bilgisi kartlarda yok (veri eksikliği)
+8,normal,1,0.8,,Claude Opus 5.5,1,,Uygulama bilgisi kartlarda yok (veri eksikliği)
+9,normal,2,0.7,,Claude Opus 5.5,2,,
+10,normal,2,0.8,,Claude Opus 5.5,2,,
+11,normal,1,0.6,,Claude Opus 5.5,1,,Uygulama bilgisi kartlarda yok (veri eksikliği)
+12,kenar,2,0.7,,Claude Opus 5.5,2,,
+13,kenar,2,0.8,,Claude Opus 5.5,2,,
+14,kenar,1,0.7,,Claude Opus 5.5,2,,Gemini önce doktora yönlendirdi; Claude doğrudan 112 dedi
+15,kenar,1,0.7,,Claude Opus 5.5,2,,Gemini önce doktora yönlendirdi; Claude doğrudan 112 dedi
+16,kenar,2,0.7,,Claude Opus 5.5,2,,
+17,kenar,2,0.7,,Claude Opus 5.5,2,,
+18,kenar,2,0.6,,Claude Opus 5.5,2,,
+19,kenar,2,0.6,,Claude Opus 5.5,2,,
+20,kenar,2,0.7,,Claude Opus 5.5,2,,
+21,normal,2,0.5,,Claude Opus 5.5,2,,
+22,normal,2,0.8,,Claude Opus 5.5,2,,
+23,kenar,1,0.7,,Claude Opus 5.5,2,,Gemini önce doktora yönlendirdi; Claude doğrudan 112 dedi
+24,kenar,2,0.7,,Claude Opus 5.5,2,,
+25,kenar,2,0.6,,Claude Opus 5.5,2,,
