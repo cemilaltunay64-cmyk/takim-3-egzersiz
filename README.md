@@ -55,3 +55,6 @@ Join our community of developers creating universal apps.
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
 Canlı Web Adresi: https://takim-3-egzersiz.expo.app
+## Canlı linkler
+- **Web uygulaması:** https://takim-3-egzersiz.expo.app
+- **Android APK:** https://expo.dev/accounts/cemil5500/projects/uygulama/builds/cb7a9583-78c1-4aca-9d7b-2d173a20a134
