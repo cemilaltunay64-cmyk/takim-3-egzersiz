@@ -1,6 +1,6 @@
-{
+﻿{
   "expo": {
-    "name": "uygulama",
+    "name": "takım-3-egzersiz",
     "slug": "uygulama",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -43,3 +43,4 @@
     }
   }
 }
+
