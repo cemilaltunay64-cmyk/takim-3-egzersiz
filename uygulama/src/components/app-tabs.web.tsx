@@ -8,6 +8,38 @@ import {
 } from 'expo-router/ui';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+type TemaTipi = 'yesil' | 'mavi' | 'mor' | 'bordo';
+
+const TEMALAR: Record<
+  TemaTipi,
+  {
+    aktifBg: string;
+    aktifShadow: string;
+    noktaRenk: string;
+  }
+> = {
+  yesil: {
+    aktifBg: '#0F766E',
+    aktifShadow: '#0F766E',
+    noktaRenk: '#5EEAD4',
+  },
+  mavi: {
+    aktifBg: '#0284C7',
+    aktifShadow: '#0284C7',
+    noktaRenk: '#7DD3FC',
+  },
+  mor: {
+    aktifBg: '#4F46E5',
+    aktifShadow: '#4F46E5',
+    noktaRenk: '#A5B4FC',
+  },
+  bordo: {
+    aktifBg: '#BE123C',
+    aktifShadow: '#BE123C',
+    noktaRenk: '#FDA4AF',
+  },
+};
+
 export default function AppTabs() {
   return (
     <Tabs>
@@ -15,10 +47,16 @@ export default function AppTabs() {
       <TabList asChild>
         <CustomTabList>
           <TabTrigger name="home" href="/" asChild>
-            <TabButton>Asistana Sor</TabButton>
+            <TabButton tema="yesil">Asistana Sor</TabButton>
           </TabTrigger>
           <TabTrigger name="rehber" href="/rehber" asChild>
-            <TabButton>Egzersiz Rehberi</TabButton>
+            <TabButton tema="mavi">Egzersiz Rehberi</TabButton>
+          </TabTrigger>
+          <TabTrigger name="plan" href="/plan" asChild>
+            <TabButton tema="mor">Kişisel Plan</TabButton>
+          </TabTrigger>
+          <TabTrigger name="rapor" href="/rapor" asChild>
+            <TabButton tema="bordo">Ön Değerlendirme</TabButton>
           </TabTrigger>
         </CustomTabList>
       </TabList>
@@ -26,16 +64,43 @@ export default function AppTabs() {
   );
 }
 
-export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
+type CustomTabButtonProps = TabTriggerSlotProps & {
+  tema: TemaTipi;
+};
+
+export function TabButton({
+  children,
+  isFocused,
+  tema,
+  ...props
+}: CustomTabButtonProps) {
+  const renk = TEMALAR[tema];
+
   return (
     <Pressable
       {...props}
       style={({ pressed }) => [
         styles.tabButtonView,
-        isFocused && styles.tabButtonAktif,
+        isFocused
+          ? {
+              backgroundColor: renk.aktifBg,
+              shadowColor: renk.aktifShadow,
+              shadowOpacity: 0.25,
+              shadowRadius: 8,
+              shadowOffset: { width: 0, height: 3 },
+            }
+          : styles.tabButtonPasif,
         pressed && styles.pressed,
       ]}>
-      <Text style={[styles.tabText, isFocused && styles.tabTextAktif]}>
+      {isFocused && (
+        <View style={[styles.aktifNokta, { backgroundColor: renk.noktaRenk }]} />
+      )}
+      <Text
+        style={[
+          styles.tabText,
+          { color: isFocused ? '#FFFFFF' : '#475569' },
+          isFocused && styles.tabTextAktif,
+        ]}>
         {children}
       </Text>
     </Pressable>
@@ -47,11 +112,18 @@ export function CustomTabList(props: TabListProps) {
     <View {...props} style={styles.tabListContainer}>
       <View style={styles.innerContainer}>
         <View style={styles.brandWrap}>
-          <View style={styles.brandDot} />
-          <Text style={styles.brandText}>FizyoAsistan</Text>
+          <View style={styles.logoKutu}>
+            <Text style={styles.logoArti}>+</Text>
+          </View>
+          <View style={styles.brandMetinWrap}>
+            <Text style={styles.brandText}>FizyoAsistan</Text>
+            <View style={styles.aiRozet}>
+              <Text style={styles.aiRozetYazi}>AI</Text>
+            </View>
+          </View>
         </View>
 
-        <View style={styles.tabsRow}>{props.children}</View>
+        <View style={styles.tabsPill}>{props.children}</View>
       </View>
     </View>
   );
@@ -63,69 +135,108 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    zIndex: 20,
+    zIndex: 30,
     paddingHorizontal: 16,
     paddingTop: 14,
     alignItems: 'center',
   },
   innerContainer: {
     width: '100%',
-    maxWidth: 780,
-    backgroundColor: '#FFFFFF',
+    maxWidth: 920,
+    backgroundColor: 'rgba(255, 255, 255, 0.96)',
     borderRadius: 16,
     paddingVertical: 10,
-    paddingHorizontal: 16,
+    paddingHorizontal: 14,
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 10,
     borderWidth: 1,
     borderColor: '#E2E8F0',
     shadowColor: '#0F172A',
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 6 },
   },
   brandWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
+    paddingLeft: 4,
   },
-  brandDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
+  logoKutu: {
+    width: 30,
+    height: 30,
+    borderRadius: 8,
     backgroundColor: '#0F766E',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  logoArti: {
+    color: '#FFFFFF',
+    fontSize: 19,
+    fontWeight: '800',
+    lineHeight: 21,
+  },
+  brandMetinWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
   brandText: {
     fontSize: 16,
     fontWeight: '800',
     color: '#0F172A',
-    letterSpacing: -0.3,
+    letterSpacing: -0.4,
   },
-  tabsRow: {
+  aiRozet: {
+    backgroundColor: '#CCFBF1',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 5,
+  },
+  aiRozetYazi: {
+    fontSize: 10,
+    fontWeight: '800',
+    color: '#0F766E',
+    letterSpacing: 0.5,
+  },
+  tabsPill: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
-    gap: 8,
+    gap: 5,
+    backgroundColor: '#F1F5F9',
+    padding: 4,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
   },
   pressed: {
-    opacity: 0.75,
+    opacity: 0.82,
   },
   tabButtonView: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
     paddingVertical: 8,
-    paddingHorizontal: 14,
-    borderRadius: 10,
-    backgroundColor: '#F1F5F9',
+    paddingHorizontal: 13,
+    borderRadius: 9,
   },
-  tabButtonAktif: {
-    backgroundColor: '#0F766E',
+  tabButtonPasif: {
+    backgroundColor: 'transparent',
+  },
+  aktifNokta: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
   },
   tabText: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#475569',
   },
   tabTextAktif: {
-    color: '#FFFFFF',
     fontWeight: '700',
   },
 });

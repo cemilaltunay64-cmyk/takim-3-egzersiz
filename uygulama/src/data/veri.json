@@ -1,9 +1,135 @@
 [
   {
     "id": 1,
-    "baslik": "Şınav",
-    "bolge": "Göğüs ve Kol",
+    "baslik": "Oturarak Arka Bacak ve Diz Esnetme",
+    "bolge": "Diz ve Arka Bacak",
+    "tekrar": "3 set x 10 tekrar",
+    "aciklama": "Mata oturup bir bacak düz uzatılır, diğer bacak içe bükülür. Sırt dik tutularak ayak ucuna doğru yavaşça uzanılır."
+  },
+  {
+    "id": 2,
+    "baslik": "Omuz Çemberi",
+    "bolge": "Omuz ve Üst Sırt",
+    "tekrar": "2 set x 10 tekrar",
+    "aciklama": "Ayakta dik durulur, omuzlar yukarı kaldırılıp geriye ve aşağıya doğru geniş, akıcı daireler çizilir."
+  },
+  {
+    "id": 3,
+    "baslik": "Boyun Yan Esnetme",
+    "bolge": "Boyun ve Trapez",
+    "tekrar": "Her yön x 5 tekrar",
+    "aciklama": "Omuzlar aşağıda sabit tutulurken baş yavaşça sağ ve sol omuzlara doğru eğilerek yan boyun kasları esnetilir."
+  },
+  {
+    "id": 4,
+    "baslik": "Köprü Egzersizi (Bridge)",
+    "bolge": "Bel ve Kalça",
+    "tekrar": "3 set x 10 tekrar",
+    "aciklama": "Sırtüstü dizler bükülü yatılır, kalça omuz-diz düz çizgi olana kadar yukarı kaldırılır, 2 saniye beklenip inilir."
+  },
+  {
+    "id": 5,
+    "baslik": "Kedi-Deve Esnetmesi",
+    "bolge": "Bel ve Omurga",
+    "tekrar": "2 set x 8 tekrar",
+    "aciklama": "Dört ayak pozisyonunda nefes verirken sırt yukarı kamburlaştırılır, nefes alırken bel nazikçe çukurlaştırılır."
+  },
+  {
+    "id": 6,
+    "baslik": "Kolları Yukarı Kaldırma",
+    "bolge": "Omuz Mobilitesi",
+    "tekrar": "3 set x 10 tekrar",
+    "aciklama": "Dirsekler düz tutularak iki kol yavaşça başın üzerine kaldırılır, ağrı sınırında kısa süre beklenip indirilir."
+  },
+  {
+    "id": 7,
+    "baslik": "Ayak Bileği Pompası",
+    "bolge": "Ayak Bileği",
+    "tekrar": "3 set x 15 tekrar",
+    "aciklama": "Bacak uzatılır, ayak parmakları kendine doğru çekilir ve ardından gaz pedalına basar gibi ileri uzatılır."
+  },
+  {
+    "id": 8,
+    "baslik": "Topuk Yükseltme (Calf Raise)",
+    "bolge": "Baldır ve Ayak Bileği",
     "tekrar": "3 set x 12 tekrar",
-    "aciklama": "Vücut düz bir çizgide tutularak göğüs yere yaklaşana kadar inilir ve yukarı itilir."
+    "aciklama": "Sandalye arkasından destek alınarak parmak uçlarında yükselinir, 2 saniye beklenip topuklar yavaşça indirilir."
+  },
+  {
+    "id": 9,
+    "baslik": "Çene Geri Çekme (Chin Tuck)",
+    "bolge": "Boyun",
+    "tekrar": "2 set x 10 tekrar",
+    "aciklama": "Dik oturulur, başı öne eğmeden çene yatay olarak geriye doğru çekilir, 5 saniye tutulup gevşetilir."
+  },
+  {
+    "id": 10,
+    "baslik": "Omuz Sarkaç (Pendulum) Egzersizi",
+    "bolge": "Omuz ve Kol",
+    "tekrar": "2 set x 45 saniye",
+    "aciklama": "Sağlam elle masaya yaslanıp gövde öne eğilir, diğer kol yerçekimine bırakılarak pasif küçük daireler çizilir."
+  },
+  {
+    "id": 11,
+    "baslik": "Kürek Kemiği Sıkıştırma (Skapular Retraksiyon)",
+    "bolge": "Omuz ve Üst Sırt",
+    "tekrar": "3 set x 12 tekrar",
+    "aciklama": "Dik durulur, omuzları yukarı kaldırmadan iki kürek kemiği sırt ortasında birbirine yaklaştırılıp 5 saniye tutulur."
+  },
+  {
+    "id": 12,
+    "baslik": "Duvar Kaydırma (Wall Slides)",
+    "bolge": "Omuz ve Sırt",
+    "tekrar": "2 set x 10 tekrar",
+    "aciklama": "Sırt ve baş duvara yaslanır, dirsekler 90 derece bükülü el sırtları duvara temas ederken kollar yukarı kaydırılır."
+  },
+  {
+    "id": 13,
+    "baslik": "Kuş-Köpek (Bird-Dog) Stabilizasyonu",
+    "bolge": "Bel ve Core",
+    "tekrar": "Her taraf x 8 tekrar",
+    "aciklama": "Dört ayak pozisyonunda bel düz tutulurken sağ kol öne, sol bacak geriye yere paralel uzatılır ve 3 saniye dengede kalınır."
+  },
+  {
+    "id": 14,
+    "baslik": "Pelvik Tilt (Bel Bastırma)",
+    "bolge": "Alt Bel",
+    "tekrar": "2 set x 12 tekrar",
+    "aciklama": "Sırtüstü dizler bükülü yatılır, karın kasları hafifçe sıkılarak bel boşluğu zemine bastırılır ve 5 saniye tutulur."
+  },
+  {
+    "id": 15,
+    "baslik": "İstiridye (Clamshell) Egzersizi",
+    "bolge": "Kalça",
+    "tekrar": "2 set x 15 tekrar",
+    "aciklama": "Yan yatılır, dizler 45 derece bükülür, ayak tabanları bitişik kalacak şekilde üstteki diz yukarı açılıp yavaşça kapatılır."
+  },
+  {
+    "id": 16,
+    "baslik": "Piriformis (4 Şekli) Esnetme",
+    "bolge": "Kalça ve Siyatik Çevresi",
+    "tekrar": "Her taraf x 30 saniye",
+    "aciklama": "Sırtüstü yatılır, bir ayak bileği diğer dizin üzerine konur ve alttaki uyluk arkasından tutularak göğse doğru nazikçe çekilir."
+  },
+  {
+    "id": 17,
+    "baslik": "Kalça Önü (Fleksör) Esnetme",
+    "bolge": "Kalça",
+    "tekrar": "Her taraf x 30 saniye",
+    "aciklama": "Bir diz yerde diğer ayak önde yarım diz çökme pozisyonunda gövde dik tutulur ve kalça hafifçe öne doğru itilir."
+  },
+  {
+    "id": 18,
+    "baslik": "Düz Bacak Kaldırma (Straight Leg Raise)",
+    "bolge": "Diz ve Ön Uyluk",
+    "tekrar": "2 set x 10 tekrar",
+    "aciklama": "Sırtüstü bir diz bükülü yatılır, diğer düz bacağın ön kası sıkılarak yerden yaklaşık 30 cm kaldırılır ve kontrollü indirilir."
+  },
+  {
+    "id": 19,
+    "baslik": "İzometrik Diz Sıkıştırma (Quad Set)",
+    "bolge": "Diz",
+    "tekrar": "3 set x 10 tekrar",
+    "aciklama": "Bacak düz uzatılır, diz altına rulo havlu konur, dizin arkası havluya bastırılarak ön uyluk kası 5 saniye sıkılı tutulur."
   }
 ]

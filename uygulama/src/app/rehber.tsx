@@ -12,8 +12,7 @@ import {
 type Egzersiz = {
   id: string;
   ad: string;
-  bolge: string;
-  kategori: 'Diz' | 'Omuz' | 'Boyun' | 'Bel' | 'Ayak';
+  bolge: string;kategori: 'Diz' | 'Omuz' | 'Boyun' | 'Bel' | 'Kalça' | 'Ayak';
   neIseYarar: string;
   nasilYapilir: string[];
   tekrar: string;
@@ -22,8 +21,7 @@ type Egzersiz = {
 };
 
 const SURE_SN = 15;
-const KATEGORILER = ['Tümü', 'Diz', 'Omuz', 'Boyun', 'Bel', 'Ayak'] as const;
-
+const KATEGORILER = ['Tümü', 'Diz', 'Omuz', 'Boyun', 'Bel', 'Kalça', 'Ayak'] as const;
 const EGZERSIZLER: Egzersiz[] = [
   {
     id: '1',
@@ -152,6 +150,183 @@ const EGZERSIZLER: Egzersiz[] = [
     tekrar: '3 set × 12 tekrar',
     video: require('../../assets/egzersizler/topuk.mp4'),
     fazlar: ['Parmak ucuna yüksel', 'Dengede bekle', 'Topukları yavaşça indir'],
+ 
+},
+{
+    id: '9',
+    ad: 'Çene Geri Çekme (Chin Tuck)',
+    bolge: 'Boyun & Postür',
+    kategori: 'Boyun',
+    neIseYarar:
+      'Derin boyun fleksörlerini güçlendirir, başın öne eğik duruşunu (teknoloji boynu) düzeltmeye yardımcı olur.',
+    nasilYapilir: [
+      'Dik oturun ve karşıya düz bakın.',
+      'Başınızı öne eğmeden çenenizi yatay olarak geriye doğru çekin.',
+      '5 saniye tutun ve yavaşça gevşeyin.',
+    ],
+    tekrar: '2 set × 10 tekrar',
+    video: require('../../assets/egzersizler/chin-tuck.mp4'),
+    fazlar: ['Çeneyi yatay geri çek', '5 saniye pozisyonu koru', 'Yavaşça gevşe'],
+  },
+  {
+    id: '10',
+    ad: 'Omuz Sarkaç (Pendulum) Egzersizi',
+    bolge: 'Omuz & Kol',
+    kategori: 'Omuz',
+    neIseYarar:
+      'Omuz ekleminde pasif gevşeme ve hareketlilik sağlar, eklem sertliğini azaltır.',
+    nasilYapilir: [
+      'Sağlam elinizle bir masa veya sandalyeye yaslanıp gövdenizi öne eğin.',
+      'Diğer kolunuzu yerçekimine bırakarak tamamen serbest sallandırın.',
+      'Gövdenizin hafif hareketiyle kolunuzla küçük daireler çizin.',
+    ],
+    tekrar: '2 set × 45 saniye',
+    video: require('../../assets/egzersizler/omuz-sarkac.mp4'),
+    fazlar: ['Kolu serbest bırak', 'Küçük daireler çiz', 'Yavaşça durdur'],
+  },
+  {
+    id: '11',
+    ad: 'Kürek Kemiği Sıkıştırma',
+    bolge: 'Omuz & Üst Sırt',
+    kategori: 'Omuz',
+    neIseYarar:
+      'Romboid kaslarını güçlendirir, kamburluğu azaltır ve omuz duruşunu destekler.',
+    nasilYapilir: [
+      'Dik oturun veya ayakta durun, omuzlarınız rahat olsun.',
+      'İki kürek kemiğinizi sırtınızın ortasında birbirine doğru yaklaştırın.',
+      '5 saniye sıkılı tutun ve kontrollü şekilde bırakın.',
+    ],
+    tekrar: '3 set × 12 tekrar',
+    video: require('../../assets/egzersizler/kurek-kemigi-sikistirma.mp4'),
+    fazlar: ['Kürek kemiklerini yaklaştır', '5 saniye sıkılı tut', 'Kontrollü gevşet'],
+  },
+  {
+    id: '12',
+    ad: 'Duvar Kaydırma (Wall Slides)',
+    bolge: 'Omuz & Sırt',
+    kategori: 'Omuz',
+    neIseYarar:
+      'Omuz hareket açıklığını ve üst sırt esnekliğini artırır.',
+    nasilYapilir: [
+      'Sırtınızı, başınızı ve kalçanızı duvara yaslayın.',
+      'Dirseklerinizi 90 derece büküp el sırtlarınızı duvara temas ettirin.',
+      'Teması bozmadan kollarınızı yukarı kaydırıp yavaşça indirin.',
+    ],
+    tekrar: '2 set × 10 tekrar',
+    video: require('../../assets/egzersizler/duvar-kaydirma.mp4'),
+    fazlar: ['Kolları yukarı kaydır', 'Üst noktada kontrol et', 'Yavaşça aşağı indir'],
+  },
+  {
+    id: '13',
+    ad: 'Kuş-Köpek (Bird-Dog) Stabilizasyonu',
+    bolge: 'Bel & Core',
+    kategori: 'Bel',
+    neIseYarar:
+      'Omurga dengesini ve derin karın-sırt kaslarının koordinasyonunu geliştirir.',
+    nasilYapilir: [
+      'Dört ayak pozisyonunda omurganızı düz tutun.',
+      'Sağ kolunuzu öne, sol bacağınızı geriye yere paralel uzatın.',
+      '3 saniye dengede kalın ve diğer tarafla tekrarlayın.',
+    ],
+    tekrar: 'Her taraf × 8 tekrar',
+    video: require('../../assets/egzersizler/bird-dog.mp4'),
+    fazlar: ['Ters kol ve bacağı uzat', '3 saniye dengede kal', 'Başlangıca dön'],
+  },
+  {
+    id: '14',
+    ad: 'Pelvik Tilt (Bel Bastırma)',
+    bolge: 'Alt Bel',
+    kategori: 'Bel',
+    neIseYarar:
+      'Alt bel kontrolünü artırır ve derin karın kaslarını güvenli şekilde aktive eder.',
+    nasilYapilir: [
+      'Sırtüstü uzanın, dizleriniz bükülü ve ayaklarınız yerde olsun.',
+      'Karın kaslarınızı hafifçe sıkarak bel boşluğunuzu zemine bastırın.',
+      '5 saniye tutun ve nefes alarak gevşeyin.',
+    ],
+    tekrar: '2 set × 12 tekrar',
+    video: require('../../assets/egzersizler/pelvik-tilt.mp4'),
+    fazlar: ['Beli zemine bastır', '5 saniye tut', 'Nefesle gevşe'],
+  },
+  {
+    id: '15',
+    ad: 'İstiridye (Clamshell) Egzersizi',
+    bolge: 'Yan Kalça',
+    kategori: 'Kalça',
+    neIseYarar:
+      'Yan kalça (gluteus medius) kaslarını güçlendirerek bel ve diz stabilitesini destekler.',
+    nasilYapilir: [
+      'Yan yatın, dizlerinizi 45 derece büküp ayak tabanlarınızı birleştirin.',
+      'Ayaklarınız bitişik kalacak şekilde üstteki dizinizi yukarı açın.',
+      'Kalçayı geriye devirmeden yavaşça kapatın.',
+    ],
+    tekrar: '2 set × 15 tekrar',
+    video: require('../../assets/egzersizler/istiridye-egzersizi.mp4'),
+    fazlar: ['Üst dizi yukarı aç', 'Tepede 1 sn bekle', 'Yavaşça kapat'],
+  },
+  {
+    id: '16',
+    ad: 'Piriformis (4 Şekli) Esnetme',
+    bolge: 'Derin Kalça',
+    kategori: 'Kalça',
+    neIseYarar:
+      'Derin kalça kaslarındaki gerginliği azaltır ve siyatik çevresini rahatlatır.',
+    nasilYapilir: [
+      'Sırtüstü uzanın ve dizlerinizi bükün.',
+      'Sağ ayak bileğinizi sol dizinizin üzerine yerleştirin.',
+      'Sol uyluğunuzun arkasından tutarak göğsünüze doğru nazikçe çekin.',
+    ],
+    tekrar: 'Her taraf × 30 saniye',
+    video: require('../../assets/egzersizler/piriformis-esnetme.mp4'),
+    fazlar: ['Uyluğu nazikçe çek', 'Kalçada esnemeyi hisset', 'Yavaşça bırak'],
+  },
+  {
+    id: '17',
+    ad: 'Kalça Önü (Fleksör) Esnetme',
+    bolge: 'Kalça Önü',
+    kategori: 'Kalça',
+    neIseYarar:
+      'Uzun süre oturmaya bağlı kalça önü kısalığını ve bel yükünü azaltır.',
+    nasilYapilir: [
+      'Bir diziniz yerde, diğer ayağınız önde yarım diz çökme pozisyonu alın.',
+      'Gövdenizi dik tutup kalçanızı hafifçe öne doğru itin.',
+      'Arkadaki bacağın ön üst kısmında gerilme hissedince 30 saniye bekleyin.',
+    ],
+    tekrar: 'Her taraf × 30 saniye',
+    video: require('../../assets/egzersizler/kalca-fleksor-esnetme.mp4'),
+    fazlar: ['Kalçayı öne kaydır', 'Esnemeyi koru', 'Kontrollü geri dön'],
+  },
+  {
+    id: '18',
+    ad: 'Düz Bacak Kaldırma',
+    bolge: 'Diz & Ön Uyluk',
+    kategori: 'Diz',
+    neIseYarar:
+      'Diz eklemine aşırı yük bindirmeden ön uyluk (kuadriseps) kaslarını güçlendirir.',
+    nasilYapilir: [
+      'Sırtüstü uzanın; bir dizinizi büküp ayağınızı yere basın, diğer bacağınızı düz tutun.',
+      'Düz bacağınızın ön kasını sıkıp yerden yaklaşık 30 cm yukarı kaldırın.',
+      '2 saniye tutun ve kontrollü şekilde yere indirin.',
+    ],
+    tekrar: '2 set × 10 tekrar',
+    video: require('../../assets/egzersizler/duz-bacak-kaldirma.mp4'),
+    fazlar: ['Düz bacağı kaldır', '2 saniye yukarıda tut', 'Yavaşça yere indir'],
+  },
+  {
+    id: '19',
+    ad: 'İzometrik Diz Sıkıştırma (Quad Set)',
+    bolge: 'Diz & Kuadriseps',
+    kategori: 'Diz',
+    neIseYarar:
+      'Diz kapağı çevresini ve ön uyluk kasını en güvenli şekilde aktive eder.',
+    nasilYapilir: [
+      'Bacaklarınız düz uzatılmış oturun, dizinizin altına ince rulo bir havlu koyun.',
+      'Dizinizin arkasını havluya bastırarak ön uyluk kasınızı sıkın.',
+      '5 saniye sıkılı tutun ve tamamen gevşeyin.',
+    ],
+    tekrar: '3 set × 10 tekrar',
+    video: require('../../assets/egzersizler/kuadriseps-sikistirma.mp4'),
+    fazlar: ['Dizi havluya bastır', '5 saniye sıkılı tut', 'Tamamen gevşe'],
   },
 ];
 
