@@ -1,46 +1,315 @@
-﻿{
-  "expo": {
-    "name": "takım-3-egzersiz",
-    "slug": "uygulama",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "uygulama",
-    "userInterfaceStyle": "automatic",
-    "ios": {
-      "icon": "./assets/expo.icon"
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false,
-      "package": "com.cemil5500.uygulama"
-    },
-    "web": {
-      "output": "server"
-    },
-    "plugins": [
-      [
-        "expo-router",
-        {
-          "origin": "https://takim-3-egzersiz.expo.app/"
-        }
-      ]
+﻿import { useEffect, useRef, useState } from 'react';
+import { View, Text, ScrollView, Pressable, Animated, StyleSheet } from 'react-native';
+
+type Egzersiz = {
+  id: string;
+  ad: string;
+  bolge: string;
+  neIseYarar: string;
+  nasilYapilir: string[];
+  tekrar: string;
+  tip: 'diz' | 'omuz' | 'boyun' | 'kopru';
+};
+
+const EGZERSIZLER: Egzersiz[] = [
+  {
+    id: '1',
+    ad: 'Diz Bükme ve Uzatma',
+    bolge: 'Diz',
+    neIseYarar: 'Diz ekleminin hareket açıklığını artırır, ön bacak (kuadriseps) kaslarını güçlendirir.',
+    nasilYapilir: [
+      'Sırtüstü uzanın veya dik bir sandalyeye oturun.',
+      'Dizinizi ağrı sınırında yavaşça bükün.',
+      '2 saniye bekleyip bacağınızı kontrollü şekilde düzeltin.',
     ],
-    "extra": {
-      "router": {
-        "asyncRoutes": {
-          "web": true
-        }
-      },
-      "eas": {
-        "projectId": "add84ec0-96a7-44d3-90ea-0abab2b3ea61"
-      }
+    tekrar: '3 set × 10 tekrar',
+    tip: 'diz',
+  },
+  {
+    id: '2',
+    ad: 'Omuz Çemberi',
+    bolge: 'Omuz',
+    neIseYarar: 'Omuz ve üst sırt gerginliğini azaltır, eklem çevresindeki kan dolaşımını hızlandırır.',
+    nasilYapilir: [
+      'Ayakta veya otururken sırtınızı dik tutun.',
+      'Omuzlarınızı kulaklarınıza doğru yavaşça yukarı kaldırın.',
+      'Geriye ve aşağıya doğru geniş daireler çizerek indirin.',
+    ],
+    tekrar: '2 set × 10 tekrar',
+    tip: 'omuz',
+  },
+  {
+    id: '3',
+    ad: 'Boyun Yan Esnetme',
+    bolge: 'Boyun',
+    neIseYarar: 'Masa başı duruştan kaynaklanan boyun tutulmalarını ve kas sertliğini hafifletir.',
+    nasilYapilir: [
+      'Dik oturun, omuzlarınızı serbest bırakın.',
+      'Başınızı yavaşça sağ omzunuza doğru eğin (omzu kaldırmayın).',
+      '10 saniye bekleyip merkeze dönün, diğer tarafa tekrarlayın.',
+    ],
+    tekrar: 'Her yön × 5 tekrar',
+    tip: 'boyun',
+  },
+  {
+    id: '4',
+    ad: 'Köprü Egzersizi (Bridge)',
+    bolge: 'Bel & Kalça',
+    neIseYarar: 'Bel çevresini destekleyen karın ve kalça kaslarını güçlendirir, omurga dengesini artırır.',
+    nasilYapilir: [
+      'Sırtüstü yatın, dizlerinizi bükün ve ayak tabanlarınızı yere basın.',
+      'Kalçanızı yavaşça yukarı kaldırıp omuzdan dize düz bir çizgi oluşturun.',
+      '3 saniye bekleyip omurganızı yavaşça yere indirin.',
+    ],
+    tekrar: '3 set × 10 tekrar',
+    tip: 'kopru',
+  },
+];
+
+function HareketAnimasyonu({ tip, oynat }: { tip: Egzersiz['tip']; oynat: boolean }) {
+  const anim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (!oynat) {
+      anim.stopAnimation();
+      return;
     }
+    const dongu = Animated.loop(
+      Animated.sequence([
+        Animated.timing(anim, { toValue: 1, duration: 1200, useNativeDriver: true }),
+        Animated.timing(anim, { toValue: 0, duration: 1200, useNativeDriver: true }),
+      ])
+    );
+    dongu.start();
+    return () => dongu.stop();
+  }, [oynat, anim]);
+
+  if (tip === 'diz') {
+    const aci = anim.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '65deg'] });
+    return (
+      <View style={styles.sahne}>
+        <View style={styles.govdeYatay} />
+        <Animated.View style={[styles.bacak, { transform: [{ rotate: aci }] }]} />
+        <Text style={styles.animEtiket}>Diz yavaşça bükülür ve açılır</Text>
+      </View>
+    );
   }
+
+  if (tip === 'omuz') {
+    const y = anim.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, -18, 0] });
+    const x = anim.interpolate({ inputRange: [0, 0.5, 1], outputRange: [-12, 0, 12] });
+    return (
+      <View style={styles.sahne}>
+        <Animated.View style={[styles.omuzDaire, { transform: [{ translateX: x }, { translateY: y }] }]} />
+        <Text style={styles.animEtiket}>Omuzlar dairesel hareket eder</Text>
+      </View>
+    );
+  }
+
+  if (tip === 'boyun') {
+    const egim = anim.interpolate({ inputRange: [0, 0.5, 1], outputRange: ['-22deg', '0deg', '22deg'] });
+    return (
+      <View style={styles.sahne}>
+        <Animated.View style={[styles.bas, { transform: [{ rotate: egim }] }]} />
+        <View style={styles.omuzCizgi} />
+        <Text style={styles.animEtiket}>Baş yavaşça sağa ve sola eğilir</Text>
+      </View>
+    );
+  }
+
+  const kalcaY = anim.interpolate({ inputRange: [0, 1], outputRange: [10, -18] });
+  return (
+    <View style={styles.sahne}>
+      <Animated.View style={[styles.kopruGovde, { transform: [{ translateY: kalcaY }] }]} />
+      <Text style={styles.animEtiket}>Kalça yukarı kalkar ve yavaşça iner</Text>
+    </View>
+  );
 }
 
+export default function Rehber() {
+  const [acikId, setAcikId] = useState<string>('1');
+  const [oynat, setOynat] = useState<boolean>(true);
+
+  return (
+    <ScrollView contentContainerStyle={styles.kap}>
+      <View style={styles.ustBanner}>
+        <Text style={styles.bannerRozet}>FİZYOTERAPİ REHBERİ</Text>
+        <Text style={styles.baslik}>Egzersiz Hareketleri</Text>
+        <Text style={styles.altBaslik}>
+          Her hareketin animasyonlu gösterimini, ne işe yaradığını ve doğru yapılış adımlarını inceleyin.
+        </Text>
+      </View>
+
+      {EGZERSIZLER.map((e) => {
+        const acik = acikId === e.id;
+        return (
+          <View key={e.id} style={[styles.kart, acik && styles.kartAcik]}>
+            <Pressable onPress={() => setAcikId(acik ? '' : e.id)} style={styles.kartBaslikSatir}>
+              <View style={{ flex: 1 }}>
+                <View style={styles.rozetSatir}>
+                  <Text style={styles.bolgeRozet}>{e.bolge}</Text>
+                  <Text style={styles.tekrarRozet}>{e.tekrar}</Text>
+                </View>
+                <Text style={styles.kartBaslik}>{e.ad}</Text>
+              </View>
+              <View style={styles.okKutu}>
+                <Text style={styles.ok}>{acik ? '▲' : '▼'}</Text>
+              </View>
+            </Pressable>
+
+            {acik && (
+              <View style={styles.detay}>
+                <HareketAnimasyonu tip={e.tip} oynat={oynat} />
+
+                <Pressable onPress={() => setOynat(!oynat)} style={styles.oynatBtn}>
+                  <Text style={styles.oynatBtnYazi}>
+                    {oynat ? '⏸ Animasyonu Duraklat' : '▶ Animasyonu Oynat'}
+                  </Text>
+                </Pressable>
+
+                <View style={styles.faydaKutu}>
+                  <Text style={styles.faydaBaslik}>Ne İşe Yarar?</Text>
+                  <Text style={styles.faydaMetin}>{e.neIseYarar}</Text>
+                </View>
+
+                <Text style={styles.bolumBaslik}>Nasıl Yapılır?</Text>
+                <View style={{ gap: 8 }}>
+                  {e.nasilYapilir.map((adim, i) => (
+                    <View key={i} style={styles.adimSatir}>
+                      <View style={styles.adimNo}>
+                        <Text style={styles.adimNoYazi}>{i + 1}</Text>
+                      </View>
+                      <Text style={styles.adimMetin}>{adim}</Text>
+                    </View>
+                  ))}
+                </View>
+              </View>
+            )}
+          </View>
+        );
+      })}
+
+      <View style={styles.uyariKutu}>
+        <Text style={styles.uyari}>
+          Bu uygulama tanı veya tedavi önermez. Ağrı artarsa egzersizi bırakıp fizyoterapistinize danışın.
+        </Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  kap: { padding: 18, gap: 14, backgroundColor: '#F0F7F6', flexGrow: 1 },
+  ustBanner: {
+    backgroundColor: '#0F766E',
+    borderRadius: 18,
+    padding: 20,
+    gap: 6,
+  },
+  bannerRozet: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#99F6E4',
+    letterSpacing: 1,
+  },
+  baslik: { fontSize: 24, fontWeight: '800', color: '#FFFFFF' },
+  altBaslik: { fontSize: 13, color: '#CCFBF1', lineHeight: 19 },
+  kart: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
+  kartAcik: {
+    borderColor: '#14B8A6',
+    borderWidth: 1.5,
+  },
+  kartBaslikSatir: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  rozetSatir: { flexDirection: 'row', gap: 8, marginBottom: 6 },
+  bolgeRozet: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#0F766E',
+    backgroundColor: '#CCFBF1',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+    overflow: 'hidden',
+  },
+  tekrarRozet: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#475569',
+    backgroundColor: '#F1F5F9',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+    overflow: 'hidden',
+  },
+  kartBaslik: { fontSize: 17, fontWeight: '700', color: '#0F172A' },
+  okKutu: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#F0FDFA',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ok: { fontSize: 12, color: '#0F766E' },
+  detay: { marginTop: 14, gap: 12 },
+  sahne: {
+    height: 120,
+    backgroundColor: '#0F172A',
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  govdeYatay: { width: 60, height: 12, backgroundColor: '#5EEAD4', borderRadius: 6, position: 'absolute', left: '28%' },
+  bacak: { width: 55, height: 12, backgroundColor: '#2DD4BF', borderRadius: 6, marginLeft: 55 },
+  omuzDaire: { width: 36, height: 36, borderRadius: 18, backgroundColor: '#2DD4BF' },
+  bas: { width: 28, height: 28, borderRadius: 14, backgroundColor: '#2DD4BF', marginBottom: 6 },
+  omuzCizgi: { width: 72, height: 10, borderRadius: 5, backgroundColor: '#5EEAD4' },
+  kopruGovde: { width: 92, height: 16, borderRadius: 8, backgroundColor: '#2DD4BF' },
+  animEtiket: { position: 'absolute', bottom: 8, fontSize: 12, color: '#99F6E4', fontWeight: '600' },
+  oynatBtn: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#0F766E',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 10,
+  },
+  oynatBtnYazi: { fontSize: 13, fontWeight: '600', color: '#FFFFFF' },
+  faydaKutu: {
+    backgroundColor: '#F0FDFA',
+    borderLeftWidth: 4,
+    borderLeftColor: '#14B8A6',
+    padding: 12,
+    borderRadius: 8,
+    gap: 4,
+  },
+  faydaBaslik: { fontSize: 13, fontWeight: '700', color: '#0F766E' },
+  faydaMetin: { fontSize: 14, color: '#1E293B', lineHeight: 20 },
+  bolumBaslik: { fontSize: 15, fontWeight: '700', color: '#0F172A' },
+  adimSatir: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  adimNo: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: '#0F766E',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
+  },
+  adimNoYazi: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
+  adimMetin: { flex: 1, fontSize: 14, color: '#334155', lineHeight: 20 },
+  uyariKutu: {
+    backgroundColor: '#FFFBEB',
+    borderRadius: 10,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#FDE68A',
+  },
+  uyari: { fontSize: 12, color: '#92400E', textAlign: 'center', lineHeight: 18 },
+});

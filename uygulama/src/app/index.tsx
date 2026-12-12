@@ -1,98 +1,396 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+type Mesaj = {
+  id: string;
+  gonderen: 'kullanici' | 'asistan';
+  metin: string;
+};
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+const HIZLI_SORULAR = [
+  'Masa başı boyun ağrısı için hangi egzersizi yapmalıyım?',
+  'Diz esnekliği için günde kaç set çalışmalıyım?',
+  'Sabah bel tutulması için hafif bir hareket önerir misin?',
+  'Omuz gerginliğini azaltmak için ne yapabilirim?',
+];
+
+export default function AnaSayfa() {
+  const router = useRouter();
+  const scrollRef = useRef<ScrollView>(null);
+
+  const [soru, setSoru] = useState('');
+  const [yukleniyor, setYukleniyor] = useState(false);
+  const [mesajlar, setMesajlar] = useState<Mesaj[]>([
+    {
+      id: 'hosgeldin',
+      gonderen: 'asistan',
+      metin:
+        'Merhaba! Ben FizyoAsistan. Evde yapabileceğin egzersizler, doğru duruş ve hareket tekrarları hakkında bana istediğini sorabilirsin.',
+    },
+  ]);
+
+  const soruGonder = async (metinOverride?: string) => {
+    const temizSoru = (metinOverride ?? soru).trim();
+    if (!temizSoru || yukleniyor) return;
+
+    const kullaniciMesaj: Mesaj = {
+      id: Date.now().toString(),
+      gonderen: 'kullanici',
+      metin: temizSoru,
+    };
+
+    setMesajlar((onceki) => [...onceki, kullaniciMesaj]);
+    setSoru('');
+    setYukleniyor(true);
+
+    try {
+      const res = await fetch('/api/sor', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ soru: temizSoru }),
+      });
+
+      const data = await res.json();
+
+      const yanitMetni = res.ok
+        ? data?.yanit || 'Şu an yanıt oluşturulamadı, lütfen tekrar deneyin.'
+        : data?.hata || 'Sunucuyla bağlantı kurulurken bir hata oluştu.';
+
+      setMesajlar((onceki) => [
+        ...onceki,
+        {
+          id: (Date.now() + 1).toString(),
+          gonderen: 'asistan',
+          metin: yanitMetni,
+        },
+      ]);
+    } catch {
+      setMesajlar((onceki) => [
+        ...onceki,
+        {
+          id: (Date.now() + 1).toString(),
+          gonderen: 'asistan',
+          metin: 'Bağlantı hatası oluştu. Lütfen internetinizi kontrol edip tekrar deneyin.',
+        },
+      ]);
+    } finally {
+      setYukleniyor(false);
+      setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 100);
+    }
+  };
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <ScrollView
+      ref={scrollRef}
+      contentContainerStyle={styles.kap}
+      keyboardShouldPersistTaps="handled">
+      {/* Üst Karşılama Kartı */}
+      <View style={styles.heroKart}>
+        <Text style={styles.heroRozet}>FİZYOASİSTAN • YAPAY ZEKA DESTEKLİ</Text>
+        <Text style={styles.heroBaslik}>Evde Güvenli Egzersiz Asistanı</Text>
+        <Text style={styles.heroAciklama}>
+          Ağrıyan bölgeni veya hedefini yaz, yapay zeka asistanımız sana uygun egzersizi önersin.
+        </Text>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+        <Pressable
+          onPress={() => router.push('/rehber')}
+          style={styles.rehberBtn}>
+          <Text style={styles.rehberBtnYazi}>▶ Videolu Egzersiz Rehberine Git</Text>
+        </Pressable>
+      </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      {/* Hızlı Sorular */}
+      <View style={styles.bolum}>
+        <Text style={styles.bolumBaslik}>Hızlı Sorular</Text>
+        <View style={styles.cipKapsayici}>
+          {HIZLI_SORULAR.map((ornek, i) => (
+            <Pressable
+              key={i}
+              onPress={() => soruGonder(ornek)}
+              style={styles.cipBtn}>
+              <Text style={styles.cipYazi}>{ornek}</Text>
+            </Pressable>
+          ))}
+        </View>
+      </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
+      {/* Sohbet Alanı */}
+      <View style={styles.sohbetKart}>
+        <View style={styles.sohbetUst}>
+          <View style={styles.durumNokta} />
+          <Text style={styles.sohbetBaslik}>FizyoAsistan Sohbet</Text>
+        </View>
+
+        <View style={styles.mesajListe}>
+          {mesajlar.map((m) => {
+            const kullaniciMi = m.gonderen === 'kullanici';
+            return (
+              <View
+                key={m.id}
+                style={[
+                  styles.balon,
+                  kullaniciMi ? styles.balonKullanici : styles.balonAsistan,
+                ]}>
+                <Text
+                  style={[
+                    styles.balonEtiket,
+                    kullaniciMi ? styles.etiketKullanici : styles.etiketAsistan,
+                  ]}>
+                  {kullaniciMi ? 'Sen' : 'FizyoAsistan'}
+                </Text>
+                <Text
+                  style={[
+                    styles.balonMetin,
+                    kullaniciMi ? styles.metinKullanici : styles.metinAsistan,
+                  ]}>
+                  {m.metin}
+                </Text>
+              </View>
+            );
+          })}
+
+          {yukleniyor && (
+            <View style={[styles.balon, styles.balonAsistan, styles.yukleniyorSatir]}>
+              <ActivityIndicator size="small" color="#0F766E" />
+              <Text style={styles.yukleniyorYazi}>Asistan yanıt hazırlıyor...</Text>
+            </View>
+          )}
+        </View>
+
+        {/* Soru Yazma Kutusu */}
+        <View style={styles.girisSatir}>
+          <TextInput
+            value={soru}
+            onChangeText={setSoru}
+            placeholder="Sorunu buraya yaz (ör. Boynum tutuluyor...)"
+            placeholderTextColor="#94A3B8"
+            style={styles.girisKutu}
+            multiline
+            onSubmitEditing={() => soruGonder()}
           />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+          <Pressable
+            onPress={() => soruGonder()}
+            disabled={yukleniyor || !soru.trim()}
+            style={[
+              styles.gonderBtn,
+              (yukleniyor || !soru.trim()) && styles.gonderBtnPasif,
+            ]}>
+            <Text style={styles.gonderBtnYazi}>Gönder</Text>
+          </Pressable>
+        </View>
+      </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <View style={styles.uyariKutu}>
+        <Text style={styles.uyari}>
+          Bu uygulama tıbbi tanı koymaz veya tedavi yerine geçmez. Şiddetli veya geçmeyen ağrılarda mutlaka bir doktora veya fizyoterapiste başvurun.
+        </Text>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
+  kap: {
+    padding: 18,
+    paddingTop: Platform.OS === 'web' ? 84 : 20,
+    gap: 16,
+    backgroundColor: '#F0F7F6',
+    flexGrow: 1,
+    maxWidth: 780,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  heroKart: {
+    backgroundColor: '#0F766E',
+    borderRadius: 20,
+    padding: 22,
+    gap: 8,
+  },
+  heroRozet: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#99F6E4',
+    letterSpacing: 1,
+  },
+  heroBaslik: {
+    fontSize: 25,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+  heroAciklama: {
+    fontSize: 14,
+    color: '#CCFBF1',
+    lineHeight: 20,
+  },
+  rehberBtn: {
+    marginTop: 8,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 16,
+    paddingVertical: 11,
+    borderRadius: 12,
+    alignSelf: 'flex-start',
+  },
+  rehberBtnYazi: {
+    color: '#0F766E',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  bolum: {
+    gap: 8,
+  },
+  bolumBaslik: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#334155',
+  },
+  cipKapsayici: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
+  cipBtn: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  cipYazi: {
+    fontSize: 13,
+    color: '#0F172A',
+    fontWeight: '500',
+  },
+  sohbetKart: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    gap: 14,
+  },
+  sohbetUst: {
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    gap: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F1F5F9',
+    paddingBottom: 10,
   },
-  heroSection: {
+  durumNokta: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: '#14B8A6',
+  },
+  sohbetBaslik: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#0F172A',
+  },
+  mesajListe: {
+    gap: 10,
+  },
+  balon: {
+    maxWidth: '88%',
+    borderRadius: 14,
+    padding: 12,
+    gap: 4,
+  },
+  balonKullanici: {
+    alignSelf: 'flex-end',
+    backgroundColor: '#0F766E',
+  },
+  balonAsistan: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#F1F5F9',
+  },
+  balonEtiket: {
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  etiketKullanici: {
+    color: '#99F6E4',
+  },
+  etiketAsistan: {
+    color: '#0F766E',
+  },
+  balonMetin: {
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  metinKullanici: {
+    color: '#FFFFFF',
+  },
+  metinAsistan: {
+    color: '#1E293B',
+  },
+  yukleniyorSatir: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    gap: 8,
   },
-  title: {
+  yukleniyorYazi: {
+    fontSize: 13,
+    color: '#475569',
+    fontWeight: '500',
+  },
+  girisSatir: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 8,
+    borderTopWidth: 1,
+    borderTopColor: '#F1F5F9',
+    paddingTop: 12,
+  },
+  girisKutu: {
+    flex: 1,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    fontSize: 14,
+    color: '#0F172A',
+    minHeight: 44,
+    maxHeight: 110,
+  },
+  gonderBtn: {
+    backgroundColor: '#0F766E',
+    paddingHorizontal: 18,
+    paddingVertical: 12,
+    borderRadius: 12,
+  },
+  gonderBtnPasif: {
+    backgroundColor: '#94A3B8',
+  },
+  gonderBtnYazi: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  uyariKutu: {
+    backgroundColor: '#FFFBEB',
+    borderRadius: 10,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#FDE68A',
+  },
+  uyari: {
+    fontSize: 12,
+    color: '#92400E',
     textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+    lineHeight: 18,
   },
 });

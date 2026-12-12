@@ -23,7 +23,24 @@
       "output": "server"
     },
     "plugins": [
-  ["expo-router", { "origin": "https://takim-3-egzersiz.expo.app/" }]
-]
+      [
+        "expo-router",
+        {
+          "origin": "https://takim-3-egzersiz.expo.app/"
+        }
+      ],
+      "expo-video"
+    ],
+    "extra": {
+      "router": {
+        "origin": "https://takim-3-egzersiz.expo.app/",
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "add84ec0-96a7-44d3-90ea-0abab2b3ea61"
+      }
+    }
   }
 }
