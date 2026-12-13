@@ -11,6 +11,8 @@ import {
   View,
 } from 'react-native';
 
+import AiMetin from '@/components/ai-metin';
+
 type Mesaj = {
   id: string;
   gonderen: 'kullanici' | 'asistan';
@@ -148,13 +150,11 @@ export default function AnaSayfa() {
                   ]}>
                   {kullaniciMi ? 'Sen' : 'FizyoAsistan'}
                 </Text>
-                <Text
-                  style={[
-                    styles.balonMetin,
-                    kullaniciMi ? styles.metinKullanici : styles.metinAsistan,
-                  ]}>
-                  {m.metin}
-                </Text>
+                {kullaniciMi ? (
+                  <Text style={[styles.balonMetin, styles.metinKullanici]}>{m.metin}</Text>
+                ) : (
+                  <AiMetin metin={m.metin} style={[styles.balonMetin, styles.metinAsistan]} />
+                )}
               </View>
             );
           })}
@@ -202,7 +202,7 @@ export default function AnaSayfa() {
 const styles = StyleSheet.create({
   kap: {
     padding: 18,
-    paddingTop: Platform.OS === 'web' ? 84 : 20,
+    paddingTop: Platform.OS === 'web' ? 136 : 20,
     gap: 16,
     backgroundColor: '#F0F7F6',
     flexGrow: 1,
