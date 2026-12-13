@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useVideoPlayer, VideoView, type VideoSource } from 'expo-video';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -8,6 +9,8 @@ import {
     Text,
     View,
 } from 'react-native';
+
+import { egzersizGeriAl, egzersizTamamla, useIlerleme } from '@/lib/ilerleme';
 
 type Egzersiz = {
   id: string;
@@ -455,8 +458,18 @@ function EgzersizVideoOynatici({
 }
 
 export default function Rehber() {
-  const [acikId, setAcikId] = useState<string>('1');
+  const params = useLocalSearchParams<{ id?: string }>();
+  const [acikId, setAcikId] = useState<string>(params.id ?? '1');
   const [seciliKat, setSeciliKat] = useState<(typeof KATEGORILER)[number]>('Tümü');
+  const { bugunListe } = useIlerleme();
+
+  // Ana sayfadan veya sohbetten bir egzersize gelindiyse onu aç
+  useEffect(() => {
+    if (params.id) {
+      setAcikId(params.id);
+      setSeciliKat('Tümü');
+    }
+  }, [params.id]);
 
   const filtreli =
     seciliKat === 'Tümü'
@@ -508,6 +521,16 @@ export default function Rehber() {
             {acik && (
               <View style={styles.detay}>
                 <EgzersizVideoOynatici key={e.id} video={e.video} fazlar={e.fazlar} />
+
+                {bugunListe.includes(e.id) ? (
+                  <Pressable onPress={() => egzersizGeriAl(e.id)} style={styles.tamamBtnYapildi}>
+                    <Text style={styles.tamamBtnYapildiYazi}>✓ Bugün tamamlandı (geri al)</Text>
+                  </Pressable>
+                ) : (
+                  <Pressable onPress={() => egzersizTamamla(e.id)} style={styles.tamamBtn}>
+                    <Text style={styles.tamamBtnYazi}>✓ Tamamladım</Text>
+                  </Pressable>
+                )}
 
                 <View style={styles.faydaKutu}>
                   <Text style={styles.faydaBaslik}>Ne İşe Yarar?</Text>
@@ -623,6 +646,22 @@ const styles = StyleSheet.create({
   },
   ok: { fontSize: 12, color: '#0F766E' },
   detay: { marginTop: 14, gap: 12 },
+  tamamBtn: {
+    backgroundColor: '#0F766E',
+    borderRadius: 12,
+    paddingVertical: 13,
+    alignItems: 'center',
+  },
+  tamamBtnYazi: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
+  tamamBtnYapildi: {
+    backgroundColor: '#F0FDFA',
+    borderRadius: 12,
+    paddingVertical: 13,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#5EEAD4',
+  },
+  tamamBtnYapildiYazi: { color: '#0F766E', fontSize: 15, fontWeight: '800' },
   animKutu: {
     backgroundColor: '#0F172A',
     borderRadius: 16,
