@@ -9,6 +9,8 @@ import {
     View,
 } from 'react-native';
 
+import AiMetin from '@/components/ai-metin';
+
 const BOLGELER = [
   'Boyun ve Ense',
   'Omuz ve Üst Ekstremite',
@@ -41,10 +43,11 @@ type RiskSeviyesi = 'DUSUK' | 'ORTA' | 'YUKSEK';
 
 export default function KlinikDegerlendirme() {
   const router = useRouter();
-  const [bolge, setBolge] = useState<string>('Boyun ve Ense');
-  const [sure, setSure] = useState<string>('Akut (2 haftadan az)');
-  const [karakter, setKarakter] = useState<string>('Künt / Kas gerginliği hissi');
-  const [siddet, setSiddet] = useState<number>(4);
+  // Başlangıçta hiçbir şey seçili değil: kullanıcı kendisi seçmeli
+  const [bolge, setBolge] = useState<string | null>(null);
+  const [sure, setSure] = useState<string | null>(null);
+  const [karakter, setKarakter] = useState<string | null>(null);
+  const [siddet, setSiddet] = useState<number | null>(null);
   const [seciliBayraklar, setSeciliBayraklar] = useState<string[]>([]);
 
   const [yukleniyor, setYukleniyor] = useState<boolean>(false);
@@ -66,7 +69,7 @@ export default function KlinikDegerlendirme() {
     arkaPlan: string;
     cerceve: string;
   } => {
-    if (seciliBayraklar.length > 0 || siddet >= 8) {
+    if (seciliBayraklar.length > 0 || (siddet ?? 0) >= 8) {
       return {
         seviye: 'YUKSEK',
         baslik: 'Yüksek Öncelik — Önce Hekim Değerlendirmesi Önerilir',
@@ -77,7 +80,7 @@ export default function KlinikDegerlendirme() {
         cerceve: '#FECDD3',
       };
     }
-    if (siddet >= 5 || sure.includes('Kronik')) {
+    if ((siddet ?? 0) >= 5 || (sure ?? '').includes('Kronik')) {
       return {
         seviye: 'ORTA',
         baslik: 'Orta Düzey — Kontrollü Egzersiz ve Takip',
@@ -99,9 +102,12 @@ export default function KlinikDegerlendirme() {
     };
   };
 
-  const risk = riskHesapla();
+  // Sonuç sadece 4 soru da yanıtlanınca hesaplanır
+  const hazir = !!bolge && !!sure && !!karakter && siddet !== null;
+  const risk = hazir ? riskHesapla() : null;
 
   const raporOlustur = async () => {
+    if (!hazir || !risk) return;
     setYukleniyor(true);
     setHata('');
     setRapor('');
@@ -235,7 +241,7 @@ Lütfen çıktıyı şu 4 net başlık altında, sade ve profesyonel Türkçe il
         </View>
 
         <View style={styles.bolum}>
-          <Text style={styles.etiket}>4. Ağrı Şiddeti (VAS Skoru: {siddet}/10)</Text>
+          <Text style={styles.etiket}>4. Ağrı Şiddeti (VAS Skoru: {siddet === null ? '-' : siddet}/10)</Text>
           <View style={styles.puanSatir}>
             {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((p) => {
               const aktif = siddet === p;
@@ -279,19 +285,27 @@ Lütfen çıktıyı şu 4 net başlık altında, sade ve profesyonel Türkçe il
           </View>
         </View>
 
-        <View
-          style={[
-            styles.riskKart,
-            { backgroundColor: risk.arkaPlan, borderColor: risk.cerceve },
-          ]}
-        >
-          <Text style={[styles.riskBaslik, { color: risk.renk }]}>{risk.baslik}</Text>
-          <Text style={styles.riskAciklama}>{risk.aciklama}</Text>
-        </View>
+        {risk ? (
+          <View
+            style={[
+              styles.riskKart,
+              { backgroundColor: risk.arkaPlan, borderColor: risk.cerceve },
+            ]}
+          >
+            <Text style={[styles.riskBaslik, { color: risk.renk }]}>{risk.baslik}</Text>
+            <Text style={styles.riskAciklama}>{risk.aciklama}</Text>
+          </View>
+        ) : (
+          <View style={[styles.riskKart, { backgroundColor: '#F8FAFC', borderColor: '#E2E8F0' }]}>
+            <Text style={styles.riskAciklama}>
+              Risk sonucunu görmek için ilk 4 sorunun hepsini yanıtlayın.
+            </Text>
+          </View>
+        )}
 
         <TouchableOpacity
-          style={[styles.anaButon, yukleniyor && styles.butonPasif]}
-          disabled={yukleniyor}
+          style={[styles.anaButon, (yukleniyor || !hazir) && styles.butonPasif]}
+          disabled={yukleniyor || !hazir}
           onPress={raporOlustur}
         >
           <Text style={styles.anaButonYazi}>
@@ -331,9 +345,9 @@ Lütfen çıktıyı şu 4 net başlık altında, sade ve profesyonel Türkçe il
                 </TouchableOpacity>
               </View>
             </View>
-            <Text style={styles.raporMetin}>{rapor}</Text>
+            <AiMetin metin={rapor} style={styles.raporMetin} />
 
-            {risk.seviye !== 'YUKSEK' && (
+            {risk && risk.seviye !== 'YUKSEK' && (
               <TouchableOpacity
                 style={styles.yonlendirmeButon}
                 onPress={() => router.push('/plan')}
@@ -361,7 +375,7 @@ const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
     backgroundColor: '#FFF1F2',
-    paddingTop: 98,
+    paddingTop: 136,
     paddingBottom: 48,
     paddingHorizontal: 16,
     alignItems: 'center',
@@ -448,11 +462,11 @@ const styles = StyleSheet.create({
   },
   puanSatir: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
+    gap: 4,
   },
   puanButon: {
-    width: 44,
+    flex: 1,
+    maxWidth: 48,
     height: 44,
     borderRadius: 10,
     borderWidth: 1.5,
