@@ -466,7 +466,7 @@ export default function Rehber() {
   return (
     <ScrollView contentContainerStyle={styles.kap}>
       <View style={styles.ustBanner}>
-        <Text style={styles.bannerRozet}>FİZYOTERAPİ REHBERİ • 8 EGZERSİZ</Text>
+        <Text style={styles.bannerRozet}>FİZYOTERAPİ REHBERİ • {EGZERSIZLER.length} EGZERSİZ</Text>
         <Text style={styles.baslik}>Videolu Egzersiz Rehberi</Text>
         <Text style={styles.altBaslik}>
           Her hareket için 15 saniyelik gerçek uygulama videosunu izleyin, ne işe yaradığını ve doğru yapılış adımlarını inceleyin.
@@ -496,7 +496,7 @@ export default function Rehber() {
                 <View style={styles.rozetSatir}>
                   <Text style={styles.bolgeRozet}>{e.bolge}</Text>
                   <Text style={styles.tekrarRozet}>{e.tekrar}</Text>
-                  <Text style={styles.sureEtiket}>15 sn Video</Text>
+                  <Text style={styles.sureEtiket}>~15 sn Video</Text>
                 </View>
                 <Text style={styles.kartBaslik}>{e.ad}</Text>
               </View>
@@ -543,7 +543,7 @@ export default function Rehber() {
 const styles = StyleSheet.create({
   kap: {
     padding: 18,
-    paddingTop: Platform.OS === 'web' ? 84 : 20,
+    paddingTop: Platform.OS === 'web' ? 136 : 20,
     gap: 14,
     backgroundColor: '#F0F7F6',
     flexGrow: 1,
