@@ -12,6 +12,9 @@ import {
 } from 'react-native';
 
 import AiMetin from '@/components/ai-metin';
+import IlerlemeKarti from '@/components/ilerleme-karti';
+import VucutHaritasi from '@/components/vucut-haritasi';
+import { metindekiEgzersizler } from '@/data/egzersiz-listesi';
 
 type Mesaj = {
   id: string;
@@ -24,6 +27,12 @@ const HIZLI_SORULAR = [
   'Diz esnekliği için günde kaç set çalışmalıyım?',
   'Sabah bel tutulması için hafif bir hareket önerir misin?',
   'Omuz gerginliğini azaltmak için ne yapabilirim?',
+  'Bel fıtığı olanlar hangi egzersizlerden kaçınmalı?',
+  'Topuk ağrısı için evde ne yapabilirim?',
+  'Uzun süre ayakta kalınca dizim ağrıyor, ne önerirsin?',
+  'Egzersizden önce ısınma nasıl yapılır?',
+  'Duruşumu düzeltmek için günlük rutin önerir misin?',
+  'Ağrı sırasında egzersiz yapmak güvenli mi?',
 ];
 
 export default function AnaSayfa() {
@@ -111,6 +120,12 @@ export default function AnaSayfa() {
         </Pressable>
       </View>
 
+      {/* Günlük ilerleme ve rozetler */}
+      <IlerlemeKarti />
+
+      {/* Vücut haritası */}
+      <VucutHaritasi />
+
       {/* Hızlı Sorular */}
       <View style={styles.bolum}>
         <Text style={styles.bolumBaslik}>Hızlı Sorular</Text>
@@ -155,6 +170,21 @@ export default function AnaSayfa() {
                 ) : (
                   <AiMetin metin={m.metin} style={[styles.balonMetin, styles.metinAsistan]} />
                 )}
+                {!kullaniciMi && m.id !== 'hosgeldin' &&
+                  metindekiEgzersizler(m.metin).map((e) => (
+                    <Pressable
+                      key={e.id}
+                      onPress={() => router.push({ pathname: '/rehber', params: { id: e.id } })}
+                      style={styles.videoKart}>
+                      <View style={styles.videoIkon}>
+                        <Text style={styles.videoIkonYazi}>▶</Text>
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.videoAd}>{e.ad}</Text>
+                        <Text style={styles.videoAlt}>Videoyu izle · {e.tekrar}</Text>
+                      </View>
+                    </Pressable>
+                  ))}
               </View>
             );
           })}
@@ -380,6 +410,28 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
   },
+  videoKart: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginTop: 6,
+    padding: 10,
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#CCFBF1',
+  },
+  videoIkon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#0F766E',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  videoIkonYazi: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
+  videoAd: { fontSize: 13, fontWeight: '700', color: '#0F172A' },
+  videoAlt: { fontSize: 12, color: '#0F766E', fontWeight: '600' },
   uyariKutu: {
     backgroundColor: '#FFFBEB',
     borderRadius: 10,
