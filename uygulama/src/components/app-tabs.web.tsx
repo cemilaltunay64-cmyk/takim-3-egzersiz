@@ -58,6 +58,9 @@ export default function AppTabs() {
           <TabTrigger name="rapor" href="/rapor" asChild>
             <TabButton tema="bordo">Ön Değerlendirme</TabButton>
           </TabTrigger>
+          <TabTrigger name="ozet" href="/ozet" asChild>
+            <TabButton tema="yesil">Kontrol Özeti</TabButton>
+          </TabTrigger>
         </CustomTabList>
       </TabList>
     </Tabs>

@@ -1,7 +1,9 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 
 // Kullanıcının tamamladığı egzersizleri gün gün saklar.
-// Web'de tarayıcının localStorage'ına yazar; yoksa (telefon) uygulama açıkken bellekte tutar.
+// Web ve telefonda AsyncStorage kullanır; uygulama kapanıp açılınca veri kaybolmaz.
+// Veri yalnızca bu cihazda tutulur, sunucuya gönderilmez.
 
 export const GUNLUK_HEDEF = 3;
 const ANAHTAR = 'fizyoasistan-ilerleme-v1';
@@ -9,33 +11,35 @@ const ANAHTAR = 'fizyoasistan-ilerleme-v1';
 type Kayit = Record<string, string[]>; // '2026-12-13' -> ['3', '9']
 
 let kayit: Kayit = {};
-let yuklendi = false;
+let yuklemeSozu: Promise<void> | null = null;
 const dinleyiciler = new Set<() => void>();
 
-function depo(): Storage | null {
-  try {
-    return typeof window !== 'undefined' && window.localStorage ? window.localStorage : null;
-  } catch {
-    return null;
-  }
-}
-
+// İlk çağrıda kayıtlı veriyi okur. Okuma bitince açık ekranlar yenilenir.
 function yukle() {
-  if (yuklendi) return;
-  yuklendi = true;
-  try {
-    const ham = depo()?.getItem(ANAHTAR);
-    if (ham) kayit = JSON.parse(ham) ?? {};
-  } catch {
-    kayit = {};
-  }
+  if (yuklemeSozu) return;
+  yuklemeSozu = AsyncStorage.getItem(ANAHTAR)
+    .then((ham) => {
+      if (!ham) return;
+      const eski = (JSON.parse(ham) ?? {}) as Kayit;
+      // Okuma sürerken yapılmış işaretlemeleri kaybetmemek için günleri birleştir
+      const birlesik: Kayit = { ...eski };
+      for (const [gun, liste] of Object.entries(kayit)) {
+        birlesik[gun] = Array.from(new Set([...(birlesik[gun] ?? []), ...liste]));
+      }
+      kayit = birlesik;
+    })
+    .catch(() => {})
+    .then(() => {
+      dinleyiciler.forEach((f) => f());
+    });
 }
 
 function kaydet() {
-  try {
-    depo()?.setItem(ANAHTAR, JSON.stringify(kayit));
-  } catch {}
   dinleyiciler.forEach((f) => f());
+  // Okuma bitmeden yazarak eski veriyi ezmemek için önce okumanın bitmesini bekle
+  (yuklemeSozu ?? Promise.resolve())
+    .then(() => AsyncStorage.setItem(ANAHTAR, JSON.stringify(kayit)))
+    .catch(() => {});
 }
 
 export function gunAnahtari(tarih = new Date()) {
@@ -115,4 +119,48 @@ export function useIlerleme() {
     };
   }, []);
   return ilerlemeHesapla();
+}
+
+// ---- Kontrol Özeti: son N günün özeti (fizyoterapist kontrolünde göstermek için) ----
+
+export function kontrolOzeti(gunSayisi = 14) {
+  yukle();
+  const gunler = Array.from({ length: gunSayisi }, (_, i) => {
+    const d = gunOnce(gunSayisi - 1 - i);
+    const liste = kayit[gunAnahtari(d)] ?? [];
+    return { etiket: `${d.getDate()}.${d.getMonth() + 1}`, sayi: liste.length, liste };
+  });
+
+  const aktifGun = gunler.filter((g) => g.sayi > 0).length;
+  const hedefGunu = gunler.filter((g) => g.sayi >= GUNLUK_HEDEF).length;
+  const toplam = gunler.reduce((t, g) => t + g.sayi, 0);
+
+  const sayac: Record<string, number> = {};
+  gunler.forEach((g) => g.liste.forEach((id) => (sayac[id] = (sayac[id] ?? 0) + 1)));
+  const enCokYapilan = Object.entries(sayac)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([id, adet]) => ({ id, adet }));
+
+  return {
+    gunSayisi,
+    gunler,
+    aktifGun,
+    hedefGunu,
+    toplam,
+    uyum: Math.round((aktifGun / gunSayisi) * 100), // egzersiz yapılan günlerin oranı
+    enCokYapilan,
+  };
+}
+
+export function useKontrolOzeti(gunSayisi = 14) {
+  const [, yenile] = useState(0);
+  useEffect(() => {
+    const f = () => yenile((n) => n + 1);
+    dinleyiciler.add(f);
+    return () => {
+      dinleyiciler.delete(f);
+    };
+  }, []);
+  return kontrolOzeti(gunSayisi);
 }

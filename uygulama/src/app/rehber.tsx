@@ -2,20 +2,23 @@ import { useLocalSearchParams } from 'expo-router';
 import { useVideoPlayer, VideoView, type VideoSource } from 'expo-video';
 import { useEffect, useRef, useState } from 'react';
 import {
-    Platform,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 
+import EgzersizAraclari from '@/components/egzersiz-araclari';
 import { egzersizGeriAl, egzersizTamamla, useIlerleme } from '@/lib/ilerleme';
 
 type Egzersiz = {
   id: string;
   ad: string;
-  bolge: string;kategori: 'Diz' | 'Omuz' | 'Boyun' | 'Bel' | 'Kalça' | 'Ayak';
+  bolge: string;
+  kategori: 'Diz' | 'Omuz' | 'Boyun' | 'Bel' | 'Kalça' | 'Ayak';
   neIseYarar: string;
   nasilYapilir: string[];
   tekrar: string;
@@ -153,9 +156,8 @@ const EGZERSIZLER: Egzersiz[] = [
     tekrar: '3 set × 12 tekrar',
     video: require('../../assets/egzersizler/topuk.mp4'),
     fazlar: ['Parmak ucuna yüksel', 'Dengede bekle', 'Topukları yavaşça indir'],
- 
-},
-{
+  },
+  {
     id: '9',
     ad: 'Çene Geri Çekme (Chin Tuck)',
     bolge: 'Boyun & Postür',
@@ -461,20 +463,28 @@ export default function Rehber() {
   const params = useLocalSearchParams<{ id?: string }>();
   const [acikId, setAcikId] = useState<string>(params.id ?? '1');
   const [seciliKat, setSeciliKat] = useState<(typeof KATEGORILER)[number]>('Tümü');
+  const [arama, setArama] = useState('');
   const { bugunListe } = useIlerleme();
 
-  // Ana sayfadan veya sohbetten bir egzersize gelindiyse onu aç
   useEffect(() => {
     if (params.id) {
       setAcikId(params.id);
       setSeciliKat('Tümü');
+      setArama('');
     }
   }, [params.id]);
 
-  const filtreli =
-    seciliKat === 'Tümü'
-      ? EGZERSIZLER
-      : EGZERSIZLER.filter((e) => e.kategori === seciliKat);
+  const temizArama = arama.trim().toLocaleLowerCase('tr');
+  const filtreli = EGZERSIZLER.filter((e) => {
+    const katUygun = seciliKat === 'Tümü' || e.kategori === seciliKat;
+    if (!katUygun) return false;
+    if (!temizArama) return true;
+    return (
+      e.ad.toLocaleLowerCase('tr').includes(temizArama) ||
+      e.bolge.toLocaleLowerCase('tr').includes(temizArama) ||
+      e.neIseYarar.toLocaleLowerCase('tr').includes(temizArama)
+    );
+  });
 
   return (
     <ScrollView contentContainerStyle={styles.kap}>
@@ -484,6 +494,21 @@ export default function Rehber() {
         <Text style={styles.altBaslik}>
           Her hareket için 15 saniyelik gerçek uygulama videosunu izleyin, ne işe yaradığını ve doğru yapılış adımlarını inceleyin.
         </Text>
+      </View>
+
+      <View style={styles.aramaKutu}>
+        <TextInput
+          value={arama}
+          onChangeText={setArama}
+          placeholder="Egzersiz veya bölge ara (örn. diz, bel, esnetme)..."
+          placeholderTextColor="#64748B"
+          style={styles.aramaInput}
+        />
+        {arama.length > 0 && (
+          <Pressable onPress={() => setArama('')} style={styles.temizleBtn}>
+            <Text style={styles.temizleYazi}>✕</Text>
+          </Pressable>
+        )}
       </View>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filtreSatir}>
@@ -499,6 +524,12 @@ export default function Rehber() {
           );
         })}
       </ScrollView>
+
+      {filtreli.length === 0 && (
+        <View style={styles.bosKutu}>
+          <Text style={styles.bosYazi}>Aramanızla eşleşen egzersiz bulunamadı.</Text>
+        </View>
+      )}
 
       {filtreli.map((e) => {
         const acik = acikId === e.id;
@@ -531,6 +562,8 @@ export default function Rehber() {
                     <Text style={styles.tamamBtnYazi}>✓ Tamamladım</Text>
                   </Pressable>
                 )}
+
+                <EgzersizAraclari varsayilanSaniye={30} />
 
                 <View style={styles.faydaKutu}>
                   <Text style={styles.faydaBaslik}>Ne İşe Yarar?</Text>
@@ -583,6 +616,43 @@ const styles = StyleSheet.create({
   bannerRozet: { fontSize: 11, fontWeight: '700', color: '#99F6E4', letterSpacing: 1 },
   baslik: { fontSize: 24, fontWeight: '800', color: '#FFFFFF' },
   altBaslik: { fontSize: 13, color: '#CCFBF1', lineHeight: 19 },
+  aramaKutu: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    paddingHorizontal: 12,
+  },
+  aramaInput: {
+    flex: 1,
+    paddingVertical: 10,
+    fontSize: 14,
+    color: '#0F172A',
+  },
+  temizleBtn: {
+    paddingHorizontal: 6,
+    paddingVertical: 4,
+  },
+  temizleYazi: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#64748B',
+  },
+  bosKutu: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 20,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
+  bosYazi: {
+    fontSize: 14,
+    color: '#64748B',
+    fontWeight: '600',
+  },
   filtreSatir: { gap: 8, paddingVertical: 2 },
   filtreBtn: {
     paddingHorizontal: 14,

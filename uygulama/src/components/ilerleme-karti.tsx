@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
@@ -9,6 +10,7 @@ const CEVRE = 2 * Math.PI * R;
 
 export default function IlerlemeKarti() {
   const { bugunSayi, seri, hafta, toplam, rozetler } = useIlerleme();
+  const router = useRouter();
   const [acik, setAcik] = useState(false);
 
   const oran = Math.min(1, bugunSayi / GUNLUK_HEDEF);
@@ -82,6 +84,10 @@ export default function IlerlemeKarti() {
 
       <Pressable onPress={() => setAcik(!acik)} style={styles.rozetBtn}>
         <Text style={styles.rozetBtnYazi}>{acik ? 'Rozetleri gizle ▲' : 'Rozetlerimi gör ▼'}</Text>
+      </Pressable>
+
+      <Pressable onPress={() => router.push('/ozet')} style={styles.rozetBtn}>
+        <Text style={styles.rozetBtnYazi}>14 günlük Kontrol Özeti →</Text>
       </Pressable>
 
       {acik && (
