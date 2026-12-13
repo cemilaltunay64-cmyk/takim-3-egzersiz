@@ -9,6 +9,8 @@ import {
     View,
 } from 'react-native';
 
+import AiMetin from '@/components/ai-metin';
+
 const BOLGELER = [
   { id: 'Boyun', etiket: 'Boyun & Ense', aciklama: 'Masa başı tutulma ve gerginlik' },
   { id: 'Omuz ve Kol', etiket: 'Omuz & Kol', aciklama: 'Hareket kısıtlılığı ve yorgunluk' },
@@ -227,7 +229,7 @@ Lütfen öncelikle uygulamadaki egzersiz kartlarından uygun olanları seçerek,
               </View>
             ) : (
               <View style={styles.sonucKutu}>
-                <Text style={styles.sonucMetin}>{planMetni}</Text>
+                <AiMetin metin={planMetni} style={styles.sonucMetin} />
               </View>
             )}
 
@@ -253,7 +255,7 @@ const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
     backgroundColor: '#F0FDFA',
-    paddingTop: 100,
+    paddingTop: 136,
     paddingBottom: 40,
     paddingHorizontal: 16,
     alignItems: 'center',
