@@ -1,3 +1,4 @@
+import SuUyku from '@/components/su-uyku';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
@@ -35,7 +36,7 @@ const HIZLI_SORULAR = [
   'Ağrı sırasında egzersiz yapmak güvenli mi?',
 ];
 
-export default function AnaSayfa() {
+  function AnaSayfa() {
   const router = useRouter();
   const scrollRef = useRef<ScrollView>(null);
 
@@ -446,3 +447,10 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
 });
+export default function YanKartliAnaSayfa() {
+  return (
+    <SuUyku>
+      <AnaSayfa />
+    </SuUyku>
+  );
+}
