@@ -1213,7 +1213,45 @@
     </section>
   </main>
 
-  <footer>
+  
+<!-- DEMO REKLAM ALANI BASLANGIC -->
+<style>
+  #demo-reklam-alani { width: min(1160px, 92%); margin: 36px auto; font-family: inherit; }
+  .demo-ad-banner { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 26px; border-radius: 20px; background: linear-gradient(125deg, rgba(20,184,166,0.16), rgba(56,189,248,0.14), rgba(129,140,248,0.16)); border: 1px dashed rgba(56,189,248,0.45); backdrop-filter: blur(12px); }
+  .demo-ad-badge { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); margin-bottom: 8px; }
+  .demo-ad-banner h3 { margin: 0 0 6px; font-size: 1.15rem; }
+  .demo-ad-banner p { margin: 0; font-size: 0.9rem; opacity: 0.85; max-width: 680px; }
+  .demo-ad-close { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.3); background: rgba(15,23,42,0.7); color: #fff; cursor: pointer; }
+  .demo-ad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+  .demo-ad-card { padding: 18px 20px; border-radius: 18px; background: rgba(15,23,42,0.45); border: 1px solid rgba(148,163,184,0.2); }
+  .demo-ad-card h4 { margin: 6px 0; font-size: 1rem; }
+  .demo-ad-card p { margin: 0; font-size: 0.85rem; opacity: 0.8; }
+</style>
+<section id="demo-reklam-alani" aria-label="Temsili Reklam Alani">
+  <div class="demo-ad-banner" id="demoAdBanner">
+    <button class="demo-ad-close" onclick="document.getElementById('demoAdBanner').style.display='none'" title="Reklamı gizle">✕</button>
+    <div>
+      <span class="demo-ad-badge">★ Örnek Reklam • Proje Demosu</span>
+      <h3>Örnek Reklam Alanı – Masa Başı Ergonomi Seti (Demo)</h3>
+      <p>Bu alan proje ödevi kapsamında oluşturulmuş temsili (sahte) reklam simülasyonudur. Gerçek bir marka, logo veya satış bağlantısı içermez.</p>
+    </div>
+  </div>
+  <div class="demo-ad-grid">
+    <div class="demo-ad-card">
+      <span class="demo-ad-badge">Örnek Reklam (Demo)</span>
+      <h4>Örnek Ürün: 5'li Egzersiz Direnç Bandı (Demo)</h4>
+      <p>Evde esneme ve mobilite egzersizleri için temsili reklam kartı.</p>
+    </div>
+    <div class="demo-ad-card">
+      <span class="demo-ad-badge">Örnek Reklam (Demo)</span>
+      <h4>Örnek Ürün: 1L Su Takip Matarası (Demo)</h4>
+      <p>Günlük su takibi için proje ödevine özel temsili reklam kartı.</p>
+    </div>
+  </div>
+</section>
+<!-- DEMO REKLAM ALANI BITIS -->
+
+<footer>
     <div class="container footer-wrap">
       <div><strong>FizyoAsistan</strong> • Takım 3 Öğrenci Projesi</div>
       <div>
