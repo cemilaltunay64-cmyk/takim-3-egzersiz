@@ -5,6 +5,7 @@ import Svg, { Circle, G, Rect } from 'react-native-svg';
 
 import { Bolge, bolgeEgzersizleri } from '@/data/egzersiz-listesi';
 import { useIlerleme } from '@/lib/ilerleme';
+import { CAM_KART } from '@/constants/tasarim';
 
 const BOLGELER: Bolge[] = ['Boyun', 'Omuz', 'Bel', 'Kalça', 'Diz', 'Ayak'];
 
@@ -120,11 +121,9 @@ export default function VucutHaritasi() {
 
 const styles = StyleSheet.create({
   kart: {
-    backgroundColor: '#FFFFFF',
+    ...CAM_KART,
     borderRadius: 20,
     padding: 16,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
     gap: 14,
   },
   baslik: { fontSize: 17, fontWeight: '800', color: '#0F172A' },

@@ -7,3 +7,44 @@
   --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
 }
+
+/* ---- Tasarım iyileştirmeleri (web) ---- */
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #99f6e4;
+  color: #134e4a;
+}
+
+/* İnce, turkuaz kaydırma çubuğu */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 118, 110, 0.35) transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(15, 118, 110, 0.35); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Tıklanabilir öğeler: üzerine gelince hafif yükselir, basınca küçülür */
+div[tabindex='0'] {
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+div[tabindex='0']:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+div[tabindex='0']:active {
+  transform: scale(0.97);
+}
+
+/* Klavye ile gezinmede görünür odak çerçevesi (erişilebilirlik) */
+div[tabindex='0']:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #14b8a6;
+  outline-offset: 2px;
+}

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import AiMetin from '@/components/ai-metin';
+import { CAM_KART } from '@/constants/tasarim';
 
 const BOLGELER = [
   { id: 'Boyun', etiket: 'Boyun & Ense', aciklama: 'Masa başı tutulma ve gerginlik' },
@@ -261,13 +262,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   kart: {
+    ...CAM_KART,
     width: '100%',
     maxWidth: 780,
-    backgroundColor: '#FFFFFF',
     borderRadius: 20,
     padding: 24,
-    borderWidth: 1,
-    borderColor: '#CCFBF1',
   },
   rozet: {
     alignSelf: 'flex-start',

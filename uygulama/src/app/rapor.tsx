@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import AiMetin from '@/components/ai-metin';
+import { CAM_KART } from '@/constants/tasarim';
 
 const BOLGELER = [
   'Boyun ve Ense',
@@ -381,13 +382,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   kart: {
+    ...CAM_KART,
     width: '100%',
     maxWidth: 840,
-    backgroundColor: '#FFFFFF',
     borderRadius: 20,
     padding: 28,
-    borderWidth: 1,
-    borderColor: '#FFE4E6',
     shadowColor: '#881337',
     shadowOpacity: 0.07,
     shadowRadius: 20,

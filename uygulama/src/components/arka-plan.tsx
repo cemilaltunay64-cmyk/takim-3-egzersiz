@@ -79,6 +79,8 @@ export function ArkaPlan() {
       {LEKELER.map((leke, i) => (
         <HareketliLeke key={i} leke={leke} />
       ))}
+      {/* Web'de ince nokta deseni: modern, "teknolojik" bir doku verir */}
+      {Platform.OS === 'web' && <View style={styles.noktaDeseni} />}
       {/* Telefonda bulanıklık olmadığı için lekeleri beyaz bir katmanla yumuşatıyoruz */}
       {Platform.OS !== 'web' && <View style={styles.yumusatma} />}
     </View>
@@ -94,6 +96,11 @@ const styles = StyleSheet.create({
   leke: {
     position: 'absolute',
   },
+  noktaDeseni: {
+    ...StyleSheet.absoluteFill,
+    backgroundImage: 'radial-gradient(rgba(15, 118, 110, 0.13) 1.2px, transparent 1.2px)',
+    backgroundSize: '22px 22px',
+  } as any,
   yumusatma: {
     ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(240, 247, 246, 0.55)',

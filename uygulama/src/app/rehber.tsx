@@ -12,8 +12,10 @@ import {
 } from 'react-native';
 
 import EgzersizAraclari from '@/components/egzersiz-araclari';
+import { KartSusu } from '@/components/kart-susu';
 import { Konfeti } from '@/components/konfeti';
 import { egzersizGeriAl, egzersizTamamla, useIlerleme } from '@/lib/ilerleme';
+import { CAM_KART, GRADYAN_KAHRAMAN } from '@/constants/tasarim';
 
 type Egzersiz = {
   id: string;
@@ -492,6 +494,7 @@ export default function Rehber() {
     <View style={{ flex: 1 }}>
     <ScrollView contentContainerStyle={styles.kap}>
       <View style={styles.ustBanner}>
+        <KartSusu />
         <Text style={styles.bannerRozet}>FİZYOTERAPİ REHBERİ • {EGZERSIZLER.length} EGZERSİZ</Text>
         <Text style={styles.baslik}>Videolu Egzersiz Rehberi</Text>
         <Text style={styles.altBaslik}>
@@ -618,7 +621,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   ustBanner: {
-    backgroundColor: '#0F766E',
+    ...GRADYAN_KAHRAMAN,
     borderRadius: 18,
     padding: 20,
     gap: 6,
@@ -676,11 +679,9 @@ const styles = StyleSheet.create({
   filtreYazi: { fontSize: 13, fontWeight: '600', color: '#334155' },
   filtreYaziAktif: { color: '#FFFFFF' },
   kart: {
-    backgroundColor: '#FFFFFF',
+    ...CAM_KART,
     borderRadius: 16,
     padding: 16,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
   },
   kartAcik: { borderColor: '#14B8A6', borderWidth: 1.5 },
   kartBaslikSatir: { flexDirection: 'row', alignItems: 'center', gap: 12 },

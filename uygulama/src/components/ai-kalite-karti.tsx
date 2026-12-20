@@ -2,6 +2,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useAiKalite } from '@/lib/geri-bildirim';
+import { CAM_KART } from '@/constants/tasarim';
 
 export function AiKaliteKarti() {
   const k = useAiKalite();
@@ -38,12 +39,10 @@ export function AiKaliteKarti() {
 
 const styles = StyleSheet.create({
   kart: {
-    backgroundColor: '#FFFFFF',
+    ...CAM_KART,
     borderRadius: 18,
     padding: 18,
     gap: 8,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
   },
   rozet: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: '#7C3AED' },
   baslik: { fontSize: 18, fontWeight: '800', color: '#0F172A' },

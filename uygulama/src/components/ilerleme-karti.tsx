@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
 import { GUNLUK_HEDEF, useIlerleme } from '@/lib/ilerleme';
+import { GRADYAN_KOYU } from '@/constants/tasarim';
 
 const R = 34;
 const CEVRE = 2 * Math.PI * R;
@@ -106,7 +107,8 @@ export default function IlerlemeKarti() {
 }
 
 const styles = StyleSheet.create({
-  kart: { backgroundColor: '#115E59', borderRadius: 20, padding: 18, gap: 16 },
+  kart: {
+    ...GRADYAN_KOYU, borderRadius: 20, padding: 18, gap: 16 },
   ust: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   halka: { width: 84, height: 84 },
   halkaIc: {

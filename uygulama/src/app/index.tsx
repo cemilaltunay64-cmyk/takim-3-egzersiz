@@ -13,6 +13,7 @@ import {
 
 import AiMetin from '@/components/ai-metin';
 import { AcilUyari } from '@/components/acil-uyari';
+import { KartSusu } from '@/components/kart-susu';
 import { GeriBildirimSatiri } from '@/components/geri-bildirim-satiri';
 import { YaziyorMetin, YaziyorNoktalar } from '@/components/yaziyor';
 import { acilDurumMu } from '@/lib/acil-durum';
@@ -20,6 +21,7 @@ import { GirisAnimasyonu, LOGO_SURESI } from '@/components/giris-animasyonu';
 import IlerlemeKarti from '@/components/ilerleme-karti';
 import VucutHaritasi from '@/components/vucut-haritasi';
 import { metindekiEgzersizler } from '@/data/egzersiz-listesi';
+import { CAM_KART, GRADYAN_KAHRAMAN } from '@/constants/tasarim';
 
 type Mesaj = {
   id: string;
@@ -126,6 +128,7 @@ const HIZLI_SORULAR = [
       {/* Üst Karşılama Kartı */}
       <GirisAnimasyonu gecikme={LOGO_SURESI}>
       <View style={styles.heroKart}>
+        <KartSusu />
         <Text style={styles.heroRozet}>FİZYOASİSTAN • YAPAY ZEKA DESTEKLİ</Text>
         <Text style={styles.heroBaslik}>Evde Güvenli Egzersiz Asistanı</Text>
         <Text style={styles.heroAciklama}>
@@ -271,7 +274,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   heroKart: {
-    backgroundColor: '#0F766E',
+    ...GRADYAN_KAHRAMAN,
     borderRadius: 20,
     padding: 22,
     gap: 8,
@@ -332,11 +335,9 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   sohbetKart: {
-    backgroundColor: '#FFFFFF',
+    ...CAM_KART,
     borderRadius: 18,
     padding: 16,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
     gap: 14,
   },
   sohbetUst: {

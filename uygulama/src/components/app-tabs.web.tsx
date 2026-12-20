@@ -146,8 +146,13 @@ const styles = StyleSheet.create({
   innerContainer: {
     width: '100%',
     maxWidth: 920,
-    backgroundColor: 'rgba(255, 255, 255, 0.96)',
-    borderRadius: 16,
+    backgroundColor: 'rgba(255, 255, 255, 0.7)',
+    // Buzlu cam üst menü: kaydırırken arkadaki içerik bulanık görünür
+    ...({
+      backdropFilter: 'blur(20px) saturate(160%)',
+      WebkitBackdropFilter: 'blur(20px) saturate(160%)',
+    } as object),
+    borderRadius: 18,
     paddingVertical: 10,
     paddingHorizontal: 14,
     flexDirection: 'row',
@@ -156,7 +161,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 10,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: 'rgba(255, 255, 255, 0.9)',
     shadowColor: '#0F172A',
     shadowOpacity: 0.08,
     shadowRadius: 16,

@@ -3,6 +3,7 @@ import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { AiKaliteKarti } from '@/components/ai-kalite-karti';
 import { KISA_EGZERSIZLER } from '@/data/egzersiz-listesi';
 import { GUNLUK_HEDEF, useKontrolOzeti } from '@/lib/ilerleme';
+import { CAM_KART, GRADYAN_KOYU } from '@/constants/tasarim';
 
 // Hastanın fizyoterapistine kontrolde gösterebileceği, tek ekranlık sade özet.
 // Veri yalnızca bu cihazdaki "tamamlandı" işaretlerinden hesaplanır.
@@ -107,19 +108,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   kart: {
+    ...CAM_KART,
     width: '100%',
     maxWidth: 720,
-    backgroundColor: '#FFFFFF',
     borderRadius: 20,
     padding: 20,
     gap: 14,
-    borderWidth: 1,
-    borderColor: '#CCFBF1',
   },
   rozet: { color: '#0F766E', fontSize: 12, fontWeight: '800', letterSpacing: 0.6 },
   baslik: { color: '#0F172A', fontSize: 24, fontWeight: '800' },
   altBaslik: { color: '#475569', fontSize: 14, lineHeight: 20 },
-  uyumKutu: { backgroundColor: '#115E59', borderRadius: 16, padding: 18, alignItems: 'center', gap: 4 },
+  uyumKutu: {
+    ...GRADYAN_KOYU, borderRadius: 16, padding: 18, alignItems: 'center', gap: 4 },
   uyumSayi: { color: '#FFFFFF', fontSize: 44, fontWeight: '800' },
   uyumYazi: { color: '#CCFBF1', fontSize: 14, textAlign: 'center' },
   satir: { flexDirection: 'row', gap: 10 },
