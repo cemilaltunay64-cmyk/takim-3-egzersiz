@@ -101,7 +101,7 @@ export function TabButton({
       <Text
         style={[
           styles.tabText,
-          { color: isFocused ? '#FFFFFF' : '#475569' },
+          { color: isFocused ? '#FFFFFF' : '#9CCFC7' },
           isFocused && styles.tabTextAktif,
         ]}>
         {children}
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   innerContainer: {
     width: '100%',
     maxWidth: 920,
-    backgroundColor: 'rgba(255, 255, 255, 0.7)',
+    backgroundColor: 'rgba(2, 24, 23, 0.62)',
     // Buzlu cam üst menü: kaydırırken arkadaki içerik bulanık görünür
     ...({
       backdropFilter: 'blur(20px) saturate(160%)',
@@ -161,8 +161,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 10,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.9)',
-    shadowColor: '#0F172A',
+    borderColor: 'rgba(94, 234, 212, 0.35)',
+    shadowColor: '#14B8A6',
     shadowOpacity: 0.08,
     shadowRadius: 16,
     shadowOffset: { width: 0, height: 6 },
@@ -195,11 +195,11 @@ const styles = StyleSheet.create({
   brandText: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#E6FFFB',
     letterSpacing: -0.4,
   },
   aiRozet: {
-    backgroundColor: '#CCFBF1',
+    backgroundColor: 'rgba(94, 234, 212, 0.16)',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 5,
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
   aiRozetYazi: {
     fontSize: 10,
     fontWeight: '800',
-    color: '#0F766E',
+    color: '#5EEAD4',
     letterSpacing: 0.5,
   },
   tabsPill: {
@@ -215,11 +215,11 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     padding: 4,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
   },
   pressed: {
     opacity: 0.82,

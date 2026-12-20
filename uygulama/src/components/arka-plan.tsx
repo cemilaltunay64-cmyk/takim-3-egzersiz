@@ -1,4 +1,5 @@
-// Animasyonlu arka plan: yavaşça hareket eden, yumuşak renkli ışık lekeleri.
+// Animasyonlu hologram arka planı — tasarım: Dariya Akhmetkaliyeva
+// Koyu zemin üzerinde yavaşça hareket eden turkuaz ışık lekeleri ve ince nokta deseni.
 // Tüm ekranların arkasında durur; dokunmaları engellemez (pointerEvents="none").
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
@@ -17,10 +18,10 @@ type Leke = {
 
 // Uygulamanın turkuaz renklerine uygun açık tonlar
 const LEKELER: Leke[] = [
-  { renk: '#5EEAD4', boyut: 380, ust: '-10%', sol: '-15%', dx: 80, dy: 50, sure: 9000 },
-  { renk: '#7DD3FC', boyut: 420, ust: '30%', sol: '55%', dx: -90, dy: 60, sure: 11000 },
-  { renk: '#A7F3D0', boyut: 340, ust: '68%', sol: '-12%', dx: 70, dy: -70, sure: 13000 },
-  { renk: '#C7D2FE', boyut: 260, ust: '8%', sol: '72%', dx: -50, dy: 80, sure: 10000 },
+  { renk: '#14B8A6', boyut: 380, ust: '-10%', sol: '-15%', dx: 80, dy: 50, sure: 9000 },
+  { renk: '#0284C7', boyut: 420, ust: '30%', sol: '55%', dx: -90, dy: 60, sure: 11000 },
+  { renk: '#0D9488', boyut: 340, ust: '68%', sol: '-12%', dx: 70, dy: -70, sure: 13000 },
+  { renk: '#5EEAD4', boyut: 220, ust: '8%', sol: '72%', dx: -50, dy: 80, sure: 10000 },
 ];
 
 function HareketliLeke({ leke }: { leke: Leke }) {
@@ -50,7 +51,7 @@ function HareketliLeke({ leke }: { leke: Leke }) {
   const translateX = ilerleme.interpolate({ inputRange: [0, 1], outputRange: [0, leke.dx] });
   const translateY = ilerleme.interpolate({ inputRange: [0, 1], outputRange: [0, leke.dy] });
   const scale = ilerleme.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 1.15, 1] });
-  const opacity = ilerleme.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0.45, 0.7, 0.45] });
+  const opacity = ilerleme.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0.18, 0.32, 0.18] });
 
   return (
     <Animated.View
@@ -91,18 +92,18 @@ const styles = StyleSheet.create({
   kapsayici: {
     ...StyleSheet.absoluteFill,
     overflow: 'hidden',
-    backgroundColor: '#F0F7F6',
+    backgroundColor: '#021817',
   },
   leke: {
     position: 'absolute',
   },
   noktaDeseni: {
     ...StyleSheet.absoluteFill,
-    backgroundImage: 'radial-gradient(rgba(15, 118, 110, 0.13) 1.2px, transparent 1.2px)',
+    backgroundImage: 'radial-gradient(rgba(94, 234, 212, 0.14) 1.2px, transparent 1.2px)',
     backgroundSize: '22px 22px',
   } as any,
   yumusatma: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(240, 247, 246, 0.55)',
+    backgroundColor: 'rgba(2, 24, 23, 0.55)',
   },
 });

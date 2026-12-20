@@ -14,6 +14,7 @@ import {
 import AiMetin from '@/components/ai-metin';
 import { AcilUyari } from '@/components/acil-uyari';
 import { KartSusu } from '@/components/kart-susu';
+import { HoloYazi } from '@/components/holo-efekt';
 import { GeriBildirimSatiri } from '@/components/geri-bildirim-satiri';
 import { YaziyorMetin, YaziyorNoktalar } from '@/components/yaziyor';
 import { acilDurumMu } from '@/lib/acil-durum';
@@ -130,7 +131,7 @@ const HIZLI_SORULAR = [
       <View style={styles.heroKart}>
         <KartSusu />
         <Text style={styles.heroRozet}>FİZYOASİSTAN • YAPAY ZEKA DESTEKLİ</Text>
-        <Text style={styles.heroBaslik}>Evde Güvenli Egzersiz Asistanı</Text>
+        <HoloYazi style={styles.heroBaslik}>Evde Güvenli Egzersiz Asistanı</HoloYazi>
         <Text style={styles.heroAciklama}>
           Ağrıyan bölgeni veya hedefini yaz, yapay zeka asistanımız sana uygun egzersizi önersin.
         </Text>
@@ -173,6 +174,7 @@ const HIZLI_SORULAR = [
         <View style={styles.sohbetUst}>
           <View style={styles.durumNokta} />
           <Text style={styles.sohbetBaslik}>FizyoAsistan Sohbet</Text>
+          <Text style={styles.sistemYazi}>FİZYO-AI · v2.0 · ÇEVRİMİÇİ</Text>
         </View>
 
         <View style={styles.mesajListe}>
@@ -191,7 +193,7 @@ const HIZLI_SORULAR = [
                     styles.balonEtiket,
                     kullaniciMi ? styles.etiketKullanici : styles.etiketAsistan,
                   ]}>
-                  {kullaniciMi ? 'Sen' : 'FizyoAsistan'}
+                  {kullaniciMi ? 'Sen' : '> FİZYO-AI'}
                 </Text>
                 {kullaniciMi ? (
                   <Text style={[styles.balonMetin, styles.metinKullanici]}>{m.metin}</Text>
@@ -236,7 +238,7 @@ const HIZLI_SORULAR = [
             value={soru}
             onChangeText={setSoru}
             placeholder="Sorunu buraya yaz (ör. Boynum tutuluyor...)"
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor="#5F8F88"
             style={styles.girisKutu}
             multiline
             onSubmitEditing={() => soruGonder()}
@@ -297,14 +299,14 @@ const styles = StyleSheet.create({
   },
   rehberBtn: {
     marginTop: 8,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(4, 34, 31, 0.72)',
     paddingHorizontal: 16,
     paddingVertical: 11,
     borderRadius: 12,
     alignSelf: 'flex-start',
   },
   rehberBtnYazi: {
-    color: '#0F766E',
+    color: '#5EEAD4',
     fontSize: 14,
     fontWeight: '700',
   },
@@ -314,7 +316,7 @@ const styles = StyleSheet.create({
   bolumBaslik: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#334155',
+    color: '#D7F5EF',
   },
   cipKapsayici: {
     flexDirection: 'row',
@@ -322,16 +324,16 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   cipBtn: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(4, 34, 31, 0.72)',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
   cipYazi: {
     fontSize: 13,
-    color: '#0F172A',
+    color: '#E6FFFB',
     fontWeight: '500',
   },
   sohbetKart: {
@@ -345,7 +347,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomColor: 'rgba(94, 234, 212, 0.18)',
     paddingBottom: 10,
   },
   durumNokta: {
@@ -357,7 +359,7 @@ const styles = StyleSheet.create({
   sohbetBaslik: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#0F172A',
+    color: '#E6FFFB',
   },
   mesajListe: {
     gap: 10,
@@ -374,7 +376,9 @@ const styles = StyleSheet.create({
   },
   balonAsistan: {
     alignSelf: 'flex-start',
-    backgroundColor: '#F1F5F9',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
+    borderWidth: 1,
+    borderColor: 'rgba(94, 234, 212, 0.3)',
   },
   balonEtiket: {
     fontSize: 11,
@@ -384,7 +388,17 @@ const styles = StyleSheet.create({
     color: '#99F6E4',
   },
   etiketAsistan: {
-    color: '#0F766E',
+    color: '#5EEAD4',
+    fontFamily: Platform.OS === 'web' ? 'ui-monospace, Menlo, Consolas, monospace' : undefined,
+    letterSpacing: 1,
+  },
+  sistemYazi: {
+    marginLeft: 'auto',
+    fontSize: 10,
+    color: '#5EEAD4',
+    opacity: 0.8,
+    letterSpacing: 1,
+    fontFamily: Platform.OS === 'web' ? 'ui-monospace, Menlo, Consolas, monospace' : undefined,
   },
   balonMetin: {
     fontSize: 14,
@@ -394,7 +408,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   metinAsistan: {
-    color: '#1E293B',
+    color: '#E6FFFB',
   },
   yukleniyorSatir: {
     flexDirection: 'row',
@@ -403,7 +417,7 @@ const styles = StyleSheet.create({
   },
   yukleniyorYazi: {
     fontSize: 13,
-    color: '#475569',
+    color: '#9CCFC7',
     fontWeight: '500',
   },
   girisSatir: {
@@ -411,19 +425,19 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     gap: 8,
     borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
+    borderTopColor: 'rgba(94, 234, 212, 0.18)',
     paddingTop: 12,
   },
   girisKutu: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 10,
     fontSize: 14,
-    color: '#0F172A',
+    color: '#E6FFFB',
     minHeight: 44,
     maxHeight: 110,
   },
@@ -434,7 +448,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   gonderBtnPasif: {
-    backgroundColor: '#94A3B8',
+    backgroundColor: '#3B5B57',
   },
   gonderBtnYazi: {
     color: '#FFFFFF',
@@ -448,9 +462,9 @@ const styles = StyleSheet.create({
     marginTop: 6,
     padding: 10,
     borderRadius: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(4, 34, 31, 0.72)',
     borderWidth: 1,
-    borderColor: '#CCFBF1',
+    borderColor: 'rgba(94, 234, 212, 0.35)',
   },
   videoIkon: {
     width: 36,
@@ -461,18 +475,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   videoIkonYazi: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
-  videoAd: { fontSize: 13, fontWeight: '700', color: '#0F172A' },
-  videoAlt: { fontSize: 12, color: '#0F766E', fontWeight: '600' },
+  videoAd: { fontSize: 13, fontWeight: '700', color: '#E6FFFB' },
+  videoAlt: { fontSize: 12, color: '#5EEAD4', fontWeight: '600' },
   uyariKutu: {
-    backgroundColor: '#FFFBEB',
+    backgroundColor: 'rgba(251, 191, 36, 0.1)',
     borderRadius: 10,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#FDE68A',
+    borderColor: 'rgba(251, 191, 36, 0.4)',
   },
   uyari: {
     fontSize: 12,
-    color: '#92400E',
+    color: '#FCD34D',
     textAlign: 'center',
     lineHeight: 18,
   },

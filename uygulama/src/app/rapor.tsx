@@ -297,7 +297,7 @@ Lütfen çıktıyı şu 4 net başlık altında, sade ve profesyonel Türkçe il
             <Text style={styles.riskAciklama}>{risk.aciklama}</Text>
           </View>
         ) : (
-          <View style={[styles.riskKart, { backgroundColor: '#F8FAFC', borderColor: '#E2E8F0' }]}>
+          <View style={[styles.riskKart, { backgroundColor: 'rgba(94, 234, 212, 0.07)', borderColor: 'rgba(94, 234, 212, 0.22)' }]}>
             <Text style={styles.riskAciklama}>
               Risk sonucunu görmek için ilk 4 sorunun hepsini yanıtlayın.
             </Text>
@@ -318,7 +318,7 @@ Lütfen çıktıyı şu 4 net başlık altında, sade ve profesyonel Türkçe il
 
         {yukleniyor && (
           <View style={styles.yukleniyorKutu}>
-            <ActivityIndicator size="large" color="#BE123C" />
+            <ActivityIndicator size="large" color="#FB7185" />
             <Text style={styles.yukleniyorYazi}>
               Verileriniz klinik rapor formatına dönüştürülüyor...
             </Text>
@@ -399,8 +399,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   rozet: {
-    backgroundColor: '#FFE4E6',
-    color: '#BE123C',
+    backgroundColor: 'rgba(251, 113, 133, 0.16)',
+    color: '#FB7185',
     fontSize: 11,
     fontWeight: '800',
     paddingHorizontal: 12,
@@ -411,18 +411,18 @@ const styles = StyleSheet.create({
   tarihYazi: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#64748B',
+    color: '#9CCFC7',
   },
   baslik: {
     fontSize: 24,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#E6FFFB',
     letterSpacing: -0.4,
     marginTop: -10,
   },
   altBaslik: {
     fontSize: 14,
-    color: '#475569',
+    color: '#9CCFC7',
     lineHeight: 21,
     marginTop: -12,
   },
@@ -432,7 +432,7 @@ const styles = StyleSheet.create({
   etiket: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#1E293B',
+    color: '#E6FFFB',
   },
   chipGrup: {
     flexDirection: 'row',
@@ -443,9 +443,9 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     paddingHorizontal: 14,
     borderRadius: 10,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     borderWidth: 1.5,
-    borderColor: '#E2E8F0',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
   },
   chipAktif: {
     backgroundColor: '#BE123C',
@@ -454,7 +454,7 @@ const styles = StyleSheet.create({
   chipYazi: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#334155',
+    color: '#D7F5EF',
   },
   chipYaziAktif: {
     color: '#FFFFFF',
@@ -469,8 +469,8 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 10,
     borderWidth: 1.5,
-    borderColor: '#CBD5E1',
-    backgroundColor: '#F8FAFC',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -481,7 +481,7 @@ const styles = StyleSheet.create({
   puanYazi: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#334155',
+    color: '#D7F5EF',
   },
   puanYaziAktif: {
     color: '#FFFFFF',
@@ -495,21 +495,21 @@ const styles = StyleSheet.create({
     gap: 12,
     padding: 13,
     borderRadius: 12,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     borderWidth: 1.5,
-    borderColor: '#E2E8F0',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
   },
   bayrakKartSecili: {
-    backgroundColor: '#FFF1F2',
-    borderColor: '#FDA4AF',
+    backgroundColor: 'rgba(251, 113, 133, 0.12)',
+    borderColor: 'rgba(251, 113, 133, 0.45)',
   },
   kutu: {
     width: 22,
     height: 22,
     borderRadius: 6,
     borderWidth: 2,
-    borderColor: '#CBD5E1',
-    backgroundColor: '#FFFFFF',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
+    backgroundColor: 'rgba(4, 34, 31, 0.72)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -526,10 +526,10 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 13,
     fontWeight: '500',
-    color: '#334155',
+    color: '#D7F5EF',
   },
   bayrakYaziSecili: {
-    color: '#881337',
+    color: '#FDA4AF',
     fontWeight: '600',
   },
   riskKart: {
@@ -544,7 +544,7 @@ const styles = StyleSheet.create({
   },
   riskAciklama: {
     fontSize: 13,
-    color: '#334155',
+    color: '#D7F5EF',
     lineHeight: 20,
   },
   anaButon: {
@@ -559,7 +559,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
   },
   butonPasif: {
-    backgroundColor: '#94A3B8',
+    backgroundColor: '#3B5B57',
     shadowOpacity: 0,
   },
   anaButonYazi: {
@@ -575,23 +575,23 @@ const styles = StyleSheet.create({
   yukleniyorYazi: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#BE123C',
+    color: '#FB7185',
   },
   hataKutu: {
     padding: 14,
-    backgroundColor: '#FEF2F2',
+    backgroundColor: 'rgba(251, 113, 133, 0.12)',
     borderRadius: 10,
   },
   hataYazi: {
-    color: '#DC2626',
+    color: '#F87171',
     fontSize: 13,
   },
   raporKutu: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     borderRadius: 16,
     padding: 20,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
     gap: 14,
   },
   raporUst: {
@@ -602,21 +602,21 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#E2E8F0',
+    borderBottomColor: 'rgba(94, 234, 212, 0.22)',
   },
   raporBaslik: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#E6FFFB',
   },
   raporAksiyonlar: {
     flexDirection: 'row',
     gap: 8,
   },
   kucukButon: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(4, 34, 31, 0.72)',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 8,
@@ -624,7 +624,7 @@ const styles = StyleSheet.create({
   kucukButonYazi: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#334155',
+    color: '#D7F5EF',
   },
   kucukButonKoyu: {
     backgroundColor: '#0F172A',
@@ -640,28 +640,28 @@ const styles = StyleSheet.create({
   raporMetin: {
     fontSize: 14,
     lineHeight: 23,
-    color: '#1E293B',
+    color: '#E6FFFB',
   },
   yonlendirmeButon: {
     marginTop: 6,
-    backgroundColor: '#EEF2FF',
+    backgroundColor: 'rgba(129, 140, 248, 0.14)',
     paddingVertical: 12,
     borderRadius: 10,
     alignItems: 'center',
   },
   yonlendirmeYazi: {
-    color: '#4F46E5',
+    color: '#A5B4FC',
     fontSize: 14,
     fontWeight: '700',
   },
   yasalBant: {
     paddingTop: 14,
     borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
+    borderTopColor: 'rgba(94, 234, 212, 0.18)',
   },
   yasalYazi: {
     fontSize: 12,
-    color: '#64748B',
+    color: '#9CCFC7',
     lineHeight: 18,
   },
 });

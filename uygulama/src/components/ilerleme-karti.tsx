@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   rozet: {
     width: '31%',
     flexGrow: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(4, 34, 31, 0.72)',
     borderRadius: 14,
     padding: 10,
     alignItems: 'center',
@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
   },
   rozetKilitli: { backgroundColor: 'rgba(255,255,255,0.75)' },
   rozetIkon: { fontSize: 22 },
-  rozetAd: { fontSize: 12, fontWeight: '800', color: '#0F172A', textAlign: 'center' },
-  rozetAdKilitli: { color: '#475569' },
-  rozetAciklama: { fontSize: 10, color: '#475569', textAlign: 'center' },
+  rozetAd: { fontSize: 12, fontWeight: '800', color: '#E6FFFB', textAlign: 'center' },
+  rozetAdKilitli: { color: '#9CCFC7' },
+  rozetAciklama: { fontSize: 10, color: '#9CCFC7', textAlign: 'center' },
 });

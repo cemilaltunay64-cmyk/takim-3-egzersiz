@@ -6,6 +6,7 @@ import Svg, { Circle, G, Rect } from 'react-native-svg';
 import { Bolge, bolgeEgzersizleri } from '@/data/egzersiz-listesi';
 import { useIlerleme } from '@/lib/ilerleme';
 import { CAM_KART } from '@/constants/tasarim';
+import { HoloProjektor, HoloTitreme } from '@/components/holo-efekt';
 
 const BOLGELER: Bolge[] = ['Boyun', 'Omuz', 'Bel', 'Kalça', 'Diz', 'Ayak'];
 
@@ -38,8 +39,11 @@ export default function VucutHaritasi() {
 
       <View style={styles.satir}>
         <View style={styles.cizimKutu}>
+          {/* Hologram: projektör, ışık huzmesi, tarama çizgisi */}
+          <HoloProjektor genislik={140} yukseklik={270} />
+          <HoloTitreme>
           <Svg width={140} height={270} viewBox="0 0 140 270">
-            <G fill="#D5E7E4">
+            <G fill="rgba(94, 234, 212, 0.16)" stroke="#5EEAD4" strokeWidth={1.3}>
               <Circle cx={70} cy={24} r={18} />
               <Rect x={62} y={40} width={16} height={14} rx={5} />
               <Rect x={40} y={54} width={60} height={96} rx={22} />
@@ -51,6 +55,7 @@ export default function VucutHaritasi() {
               <Rect x={73} y={246} width={27} height={12} rx={6} />
             </G>
           </Svg>
+          </HoloTitreme>
           {NOKTALAR.map((n, i) => {
             const aktif = n.bolge === secili;
             const boyut = aktif ? 26 : 22;
@@ -126,22 +131,23 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 14,
   },
-  baslik: { fontSize: 17, fontWeight: '800', color: '#0F172A' },
-  alt: { fontSize: 13, color: '#475569' },
+  baslik: { fontSize: 17, fontWeight: '800', color: '#E6FFFB' },
+  alt: { fontSize: 13, color: '#9CCFC7' },
   satir: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   cizimKutu: { width: 140, height: 270, position: 'relative' },
   nokta: {
     position: 'absolute',
-    backgroundColor: '#FFFFFF',
-    borderWidth: 3,
-    borderColor: '#0F766E',
+    backgroundColor: 'rgba(4, 34, 31, 0.72)',
+    borderWidth: 2,
+    borderColor: '#5EEAD4',
   },
   noktaAktif: {
-    backgroundColor: '#0F766E',
-    borderColor: '#FFFFFF',
-    shadowColor: '#0F766E',
-    shadowOpacity: 0.35,
-    shadowRadius: 8,
+    // Seçili ağrı bölgesi: hologramda parlayan pembe nokta
+    backgroundColor: '#FB7185',
+    borderColor: '#FECDD3',
+    shadowColor: '#FB7185',
+    shadowOpacity: 0.9,
+    shadowRadius: 12,
     shadowOffset: { width: 0, height: 0 },
   },
   bolgeListe: { flex: 1, gap: 8 },
@@ -151,25 +157,25 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    backgroundColor: '#FFFFFF',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
+    backgroundColor: 'rgba(4, 34, 31, 0.72)',
   },
   bolgeBtnAktif: { backgroundColor: '#0F766E', borderColor: '#0F766E' },
-  bolgeYazi: { fontSize: 14, fontWeight: '700', color: '#0F172A' },
+  bolgeYazi: { fontSize: 14, fontWeight: '700', color: '#E6FFFB' },
   bolgeYaziAktif: { color: '#FFFFFF' },
-  oneriBaslik: { fontSize: 15, fontWeight: '800', color: '#0F172A' },
+  oneriBaslik: { fontSize: 15, fontWeight: '800', color: '#E6FFFB' },
   oneriKart: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     padding: 12,
     borderRadius: 14,
-    backgroundColor: '#F0FDFA',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     borderWidth: 1,
-    borderColor: '#CCFBF1',
+    borderColor: 'rgba(94, 234, 212, 0.35)',
   },
-  oneriAd: { fontSize: 14, fontWeight: '700', color: '#0F172A' },
-  oneriTekrar: { fontSize: 12, color: '#475569' },
+  oneriAd: { fontSize: 14, fontWeight: '700', color: '#E6FFFB' },
+  oneriTekrar: { fontSize: 12, color: '#9CCFC7' },
   oynat: {
     width: 40,
     height: 40,

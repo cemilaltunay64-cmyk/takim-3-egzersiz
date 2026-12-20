@@ -219,7 +219,7 @@ Lütfen öncelikle uygulamadaki egzersiz kartlarından uygun olanları seçerek,
 
             {yukleniyor ? (
               <View style={styles.yukleniyorKutu}>
-                <ActivityIndicator size="large" color="#0F766E" />
+                <ActivityIndicator size="large" color="#5EEAD4" />
                 <Text style={styles.yukleniyorYazi}>
                   FizyoAsistan 7 günlük kişisel planını hazırlıyor...
                 </Text>
@@ -270,8 +270,8 @@ const styles = StyleSheet.create({
   },
   rozet: {
     alignSelf: 'flex-start',
-    backgroundColor: '#CCFBF1',
-    color: '#0F766E',
+    backgroundColor: 'rgba(94, 234, 212, 0.16)',
+    color: '#5EEAD4',
     fontSize: 12,
     fontWeight: '700',
     paddingHorizontal: 10,
@@ -282,12 +282,12 @@ const styles = StyleSheet.create({
   baslik: {
     fontSize: 24,
     fontWeight: '800',
-    color: '#0F172A',
+    color: '#E6FFFB',
     marginBottom: 6,
   },
   altBaslik: {
     fontSize: 14,
-    color: '#475569',
+    color: '#9CCFC7',
     marginBottom: 20,
   },
   adimBar: {
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 8,
     borderRadius: 10,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     alignItems: 'center',
   },
   adimNoktaAktif: {
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
   adimYazi: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#64748B',
+    color: '#9CCFC7',
   },
   adimYaziAktif: {
     color: '#FFFFFF',
@@ -319,7 +319,7 @@ const styles = StyleSheet.create({
   soruBaslik: {
     fontSize: 17,
     fontWeight: '700',
-    color: '#1E293B',
+    color: '#E6FFFB',
   },
   grid: {
     flexDirection: 'row',
@@ -332,8 +332,8 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: 12,
     borderWidth: 1.5,
-    borderColor: '#E2E8F0',
-    backgroundColor: '#F8FAFC',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
   },
   secenekKartAktif: {
     borderColor: '#0F766E',
@@ -342,12 +342,12 @@ const styles = StyleSheet.create({
   secenekBaslik: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#0F172A',
+    color: '#E6FFFB',
     marginBottom: 4,
   },
   secenekAciklama: {
     fontSize: 12,
-    color: '#64748B',
+    color: '#9CCFC7',
   },
   secenekYaziAktif: {
     color: '#FFFFFF',
@@ -362,8 +362,8 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: 12,
     borderWidth: 1.5,
-    borderColor: '#CBD5E1',
-    backgroundColor: '#F8FAFC',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -374,7 +374,7 @@ const styles = StyleSheet.create({
   puanYazi: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#334155',
+    color: '#D7F5EF',
   },
   puanYaziAktif: {
     color: '#FFFFFF',
@@ -382,7 +382,7 @@ const styles = StyleSheet.create({
   puanBilgi: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#0F766E',
+    color: '#5EEAD4',
   },
   butonSatir: {
     flexDirection: 'row',
@@ -397,7 +397,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   butonPasif: {
-    backgroundColor: '#94A3B8',
+    backgroundColor: '#3B5B57',
   },
   anaButonYazi: {
     color: '#FFFFFF',
@@ -405,14 +405,14 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   geriButon: {
-    backgroundColor: '#F1F5F9',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     paddingVertical: 14,
     paddingHorizontal: 18,
     borderRadius: 12,
     alignItems: 'center',
   },
   geriButonYazi: {
-    color: '#334155',
+    color: '#D7F5EF',
     fontSize: 15,
     fontWeight: '600',
   },
@@ -422,8 +422,8 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   ozetEtiket: {
-    backgroundColor: '#F1F5F9',
-    color: '#0F172A',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
+    color: '#E6FFFB',
     fontSize: 13,
     fontWeight: '600',
     paddingHorizontal: 12,
@@ -437,28 +437,28 @@ const styles = StyleSheet.create({
   },
   yukleniyorYazi: {
     fontSize: 15,
-    color: '#0F766E',
+    color: '#5EEAD4',
     fontWeight: '600',
   },
   hataKutu: {
     padding: 16,
-    backgroundColor: '#FEF2F2',
+    backgroundColor: 'rgba(251, 113, 133, 0.12)',
     borderRadius: 12,
   },
   hataYazi: {
-    color: '#DC2626',
+    color: '#F87171',
     fontSize: 14,
   },
   sonucKutu: {
     padding: 18,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
   },
   sonucMetin: {
     fontSize: 15,
     lineHeight: 24,
-    color: '#1E293B',
+    color: '#E6FFFB',
   },
 });

@@ -70,9 +70,9 @@ const styles = StyleSheet.create({
     marginTop: 10,
     padding: 10,
     borderRadius: 10,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
     gap: 8,
   },
   sayacSatir: {
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   sureMetni: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#0f172a',
+    color: '#E6FFFB',
   },
   butonlar: {
     flexDirection: 'row',
@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#d97706',
   },
   sifirlaBtn: {
-    backgroundColor: '#e2e8f0',
+    backgroundColor: 'rgba(94, 234, 212, 0.1)',
   },
   btnMetin: {
     color: '#ffffff',
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   sifirlaMetin: {
-    color: '#334155',
+    color: '#D7F5EF',
     fontWeight: '600',
     fontSize: 13,
   },
@@ -119,13 +119,13 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 10,
     borderRadius: 8,
-    backgroundColor: '#fef2f2',
+    backgroundColor: 'rgba(251, 113, 133, 0.12)',
     borderWidth: 1,
-    borderColor: '#fecaca',
+    borderColor: 'rgba(251, 113, 133, 0.4)',
     alignItems: 'center',
   },
   agriMetin: {
-    color: '#b91c1c',
+    color: '#F87171',
     fontWeight: '600',
     fontSize: 13,
   },

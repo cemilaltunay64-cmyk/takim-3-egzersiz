@@ -507,7 +507,7 @@ export default function Rehber() {
           value={arama}
           onChangeText={setArama}
           placeholder="Egzersiz veya bölge ara (örn. diz, bel, esnetme)..."
-          placeholderTextColor="#64748B"
+          placeholderTextColor="#5F8F88"
           style={styles.aramaInput}
         />
         {arama.length > 0 && (
@@ -632,17 +632,17 @@ const styles = StyleSheet.create({
   aramaKutu: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(4, 34, 31, 0.72)',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
     paddingHorizontal: 12,
   },
   aramaInput: {
     flex: 1,
     paddingVertical: 10,
     fontSize: 14,
-    color: '#0F172A',
+    color: '#E6FFFB',
   },
   temizleBtn: {
     paddingHorizontal: 6,
@@ -651,19 +651,19 @@ const styles = StyleSheet.create({
   temizleYazi: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#64748B',
+    color: '#9CCFC7',
   },
   bosKutu: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(4, 34, 31, 0.72)',
     borderRadius: 12,
     padding: 20,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
   },
   bosYazi: {
     fontSize: 14,
-    color: '#64748B',
+    color: '#9CCFC7',
     fontWeight: '600',
   },
   filtreSatir: { gap: 8, paddingVertical: 2 },
@@ -671,12 +671,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(4, 34, 31, 0.72)',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: 'rgba(94, 234, 212, 0.22)',
   },
   filtreBtnAktif: { backgroundColor: '#0F766E', borderColor: '#0F766E' },
-  filtreYazi: { fontSize: 13, fontWeight: '600', color: '#334155' },
+  filtreYazi: { fontSize: 13, fontWeight: '600', color: '#D7F5EF' },
   filtreYaziAktif: { color: '#FFFFFF' },
   kart: {
     ...CAM_KART,
@@ -689,8 +689,8 @@ const styles = StyleSheet.create({
   bolgeRozet: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#0F766E',
-    backgroundColor: '#CCFBF1',
+    color: '#5EEAD4',
+    backgroundColor: 'rgba(94, 234, 212, 0.16)',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
@@ -699,8 +699,8 @@ const styles = StyleSheet.create({
   tekrarRozet: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#475569',
-    backgroundColor: '#F1F5F9',
+    color: '#9CCFC7',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
@@ -709,23 +709,23 @@ const styles = StyleSheet.create({
   sureEtiket: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#0369A1',
-    backgroundColor: '#E0F2FE',
+    color: '#7DD3FC',
+    backgroundColor: 'rgba(56, 189, 248, 0.14)',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
     overflow: 'hidden',
   },
-  kartBaslik: { fontSize: 17, fontWeight: '700', color: '#0F172A' },
+  kartBaslik: { fontSize: 17, fontWeight: '700', color: '#E6FFFB' },
   okKutu: {
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#F0FDFA',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  ok: { fontSize: 12, color: '#0F766E' },
+  ok: { fontSize: 12, color: '#5EEAD4' },
   detay: { marginTop: 14, gap: 12 },
   tamamBtn: {
     backgroundColor: '#0F766E',
@@ -735,14 +735,14 @@ const styles = StyleSheet.create({
   },
   tamamBtnYazi: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
   tamamBtnYapildi: {
-    backgroundColor: '#F0FDFA',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     borderRadius: 12,
     paddingVertical: 13,
     alignItems: 'center',
     borderWidth: 1,
     borderColor: '#5EEAD4',
   },
-  tamamBtnYapildiYazi: { color: '#0F766E', fontSize: 15, fontWeight: '800' },
+  tamamBtnYapildiYazi: { color: '#5EEAD4', fontSize: 15, fontWeight: '800' },
   animKutu: {
     backgroundColor: '#0F172A',
     borderRadius: 16,
@@ -750,7 +750,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   sahneUst: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  tekrarUst: { color: '#64748B', fontSize: 10, fontWeight: '700', letterSpacing: 0.8 },
+  tekrarUst: { color: '#9CCFC7', fontSize: 10, fontWeight: '700', letterSpacing: 0.8 },
   fazMetin: { color: '#99F6E4', fontSize: 14, fontWeight: '700' },
   sureRozet: {
     backgroundColor: '#1E293B',
@@ -807,16 +807,16 @@ const styles = StyleSheet.create({
   },
   tamEkranBtnYazi: { fontSize: 13, fontWeight: '700', color: '#FFFFFF' },
   faydaKutu: {
-    backgroundColor: '#F0FDFA',
+    backgroundColor: 'rgba(94, 234, 212, 0.07)',
     borderLeftWidth: 4,
     borderLeftColor: '#14B8A6',
     padding: 12,
     borderRadius: 8,
     gap: 4,
   },
-  faydaBaslik: { fontSize: 13, fontWeight: '700', color: '#0F766E' },
-  faydaMetin: { fontSize: 14, color: '#1E293B', lineHeight: 20 },
-  bolumBaslik: { fontSize: 15, fontWeight: '700', color: '#0F172A' },
+  faydaBaslik: { fontSize: 13, fontWeight: '700', color: '#5EEAD4' },
+  faydaMetin: { fontSize: 14, color: '#E6FFFB', lineHeight: 20 },
+  bolumBaslik: { fontSize: 15, fontWeight: '700', color: '#E6FFFB' },
   adimSatir: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   adimNo: {
     width: 24,
@@ -828,13 +828,13 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   adimNoYazi: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
-  adimMetin: { flex: 1, fontSize: 14, color: '#334155', lineHeight: 20 },
+  adimMetin: { flex: 1, fontSize: 14, color: '#D7F5EF', lineHeight: 20 },
   uyariKutu: {
-    backgroundColor: '#FFFBEB',
+    backgroundColor: 'rgba(251, 191, 36, 0.1)',
     borderRadius: 10,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#FDE68A',
+    borderColor: 'rgba(251, 191, 36, 0.4)',
   },
-  uyari: { fontSize: 12, color: '#92400E', textAlign: 'center', lineHeight: 18 },
+  uyari: { fontSize: 12, color: '#FCD34D', textAlign: 'center', lineHeight: 18 },
 });

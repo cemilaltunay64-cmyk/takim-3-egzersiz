@@ -1,8 +1,11 @@
-// Uygulama açılırken yaklaşık 2 saniye görünen FizyoAsistan logosu.
+// Uygulama açılırken yaklaşık 2 saniye görünen hologram FizyoAsistan logosu.
+// Tasarım: Dariya Akhmetkaliyeva
 // Logo büyüyerek belirir, kısa bir süre kalır, sonra yumuşakça kaybolur.
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Platform, StyleSheet, Text } from 'react-native';
+import { Animated, Easing, Platform, StyleSheet, Text, View } from 'react-native';
+
+import { HoloYazi } from '@/components/holo-efekt';
 
 const NATIVE = Platform.OS !== 'web';
 
@@ -40,18 +43,23 @@ export function AcilisLogosu() {
   const donus = logo.interpolate({ inputRange: [0, 1], outputRange: ['-90deg', '0deg'] });
   const yaziKaydir = logo.interpolate({ inputRange: [0, 1], outputRange: [20, 0] });
   const katmanBuyut = ekran.interpolate({ inputRange: [0, 1], outputRange: [1.08, 1] });
+  const halkaDonus = logo.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '270deg'] });
 
   return (
     <Animated.View
       pointerEvents="none"
       style={[styles.katman, { opacity: ekran, transform: [{ scale: katmanBuyut }] }]}>
-      <Animated.View
-        style={[styles.rozet, { opacity: logo, transform: [{ scale }, { rotate: donus }] }]}>
-        <Text style={styles.arti}>+</Text>
-      </Animated.View>
+      <View style={styles.rozetAlan}>
+        <Animated.View style={[styles.halka, { opacity: logo, transform: [{ rotate: halkaDonus }] }]} />
+        <Animated.View
+          style={[styles.rozet, { opacity: logo, transform: [{ scale }, { rotate: donus }] }]}>
+          <Text style={styles.arti}>+</Text>
+        </Animated.View>
+      </View>
       <Animated.View style={{ opacity: logo, transform: [{ translateY: yaziKaydir }] }}>
-        <Text style={styles.ad}>FizyoAsistan</Text>
+        <HoloYazi style={styles.ad}>FizyoAsistan</HoloYazi>
         <Text style={styles.slogan}>Evde güvenli egzersiz asistanın</Text>
+        <Text style={styles.sistem}>FİZYO-AI · SİSTEM HAZIR</Text>
       </Animated.View>
     </Animated.View>
   );
@@ -60,17 +68,29 @@ export function AcilisLogosu() {
 const styles = StyleSheet.create({
   katman: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: '#0F766E',
+    backgroundColor: '#021817',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 20,
     zIndex: 1000,
   },
+  rozetAlan: { width: 150, height: 150, alignItems: 'center', justifyContent: 'center' },
+  halka: {
+    position: 'absolute',
+    width: 150,
+    height: 150,
+    borderRadius: 75,
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: 'rgba(94, 234, 212, 0.6)',
+  },
   rozet: {
     width: 104,
     height: 104,
     borderRadius: 30,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(94, 234, 212, 0.12)',
+    borderWidth: 2,
+    borderColor: '#5EEAD4',
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#5EEAD4',
@@ -80,7 +100,7 @@ const styles = StyleSheet.create({
     elevation: 12,
   },
   arti: {
-    color: '#0F766E',
+    color: '#5EEAD4',
     fontSize: 64,
     fontWeight: '800',
     lineHeight: 70,
@@ -92,9 +112,17 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   slogan: {
-    color: '#CCFBF1',
+    color: '#9CCFC7',
     fontSize: 15,
     textAlign: 'center',
     marginTop: 4,
+  },
+  sistem: {
+    color: '#5EEAD4',
+    fontSize: 11,
+    letterSpacing: 2,
+    textAlign: 'center',
+    marginTop: 10,
+    fontFamily: Platform.OS === 'web' ? 'ui-monospace, Menlo, Consolas, monospace' : undefined,
   },
 });
