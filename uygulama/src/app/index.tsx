@@ -2,7 +2,6 @@ import SuUyku from '@/components/su-uyku';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
-  ActivityIndicator,
   Platform,
   Pressable,
   ScrollView,
@@ -13,6 +12,10 @@ import {
 } from 'react-native';
 
 import AiMetin from '@/components/ai-metin';
+import { AcilUyari } from '@/components/acil-uyari';
+import { GeriBildirimSatiri } from '@/components/geri-bildirim-satiri';
+import { YaziyorMetin, YaziyorNoktalar } from '@/components/yaziyor';
+import { acilDurumMu } from '@/lib/acil-durum';
 import { GirisAnimasyonu, LOGO_SURESI } from '@/components/giris-animasyonu';
 import IlerlemeKarti from '@/components/ilerleme-karti';
 import VucutHaritasi from '@/components/vucut-haritasi';
@@ -20,8 +23,11 @@ import { metindekiEgzersizler } from '@/data/egzersiz-listesi';
 
 type Mesaj = {
   id: string;
-  gonderen: 'kullanici' | 'asistan';
+  gonderen: 'kullanici' | 'asistan' | 'acil';
   metin: string;
+  soru?: string; // asistan cevabı hangi soruya verildi
+  sureSn?: number; // cevap kaç saniyede geldi
+  yeni?: boolean; // yeni gelen cevap harf harf yazılsın
 };
 
 const HIZLI_SORULAR = [
@@ -62,9 +68,16 @@ const HIZLI_SORULAR = [
       metin: temizSoru,
     };
 
-    setMesajlar((onceki) => [...onceki, kullaniciMesaj]);
+    // Acil belirti varsa yapay zekâyı beklemeden kırmızı 112 uyarısını göster
+    const acil = acilDurumMu(temizSoru);
+    setMesajlar((onceki) => [
+      ...onceki,
+      kullaniciMesaj,
+      ...(acil ? [{ id: Date.now() + '-acil', gonderen: 'acil' as const, metin: '' }] : []),
+    ]);
     setSoru('');
     setYukleniyor(true);
+    const baslangic = Date.now(); // cevap süresini ölçmek için
 
     try {
       const res = await fetch('/api/sor', {
@@ -85,6 +98,9 @@ const HIZLI_SORULAR = [
           id: (Date.now() + 1).toString(),
           gonderen: 'asistan',
           metin: yanitMetni,
+          soru: temizSoru,
+          sureSn: res.ok ? (Date.now() - baslangic) / 1000 : undefined,
+          yeni: true,
         },
       ]);
     } catch {
@@ -158,6 +174,7 @@ const HIZLI_SORULAR = [
 
         <View style={styles.mesajListe}>
           {mesajlar.map((m) => {
+            if (m.gonderen === 'acil') return <AcilUyari key={m.id} />;
             const kullaniciMi = m.gonderen === 'kullanici';
             return (
               <View
@@ -175,6 +192,8 @@ const HIZLI_SORULAR = [
                 </Text>
                 {kullaniciMi ? (
                   <Text style={[styles.balonMetin, styles.metinKullanici]}>{m.metin}</Text>
+                ) : m.yeni ? (
+                  <YaziyorMetin metin={m.metin} style={[styles.balonMetin, styles.metinAsistan]} />
                 ) : (
                   <AiMetin metin={m.metin} style={[styles.balonMetin, styles.metinAsistan]} />
                 )}
@@ -193,14 +212,17 @@ const HIZLI_SORULAR = [
                       </View>
                     </Pressable>
                   ))}
+                {!kullaniciMi && m.soru && m.sureSn !== undefined && (
+                  <GeriBildirimSatiri soru={m.soru} sureSn={m.sureSn} />
+                )}
               </View>
             );
           })}
 
           {yukleniyor && (
             <View style={[styles.balon, styles.balonAsistan, styles.yukleniyorSatir]}>
-              <ActivityIndicator size="small" color="#0F766E" />
-              <Text style={styles.yukleniyorYazi}>Asistan yanıt hazırlıyor...</Text>
+              <YaziyorNoktalar />
+              <Text style={styles.yukleniyorYazi}>Asistan yazıyor...</Text>
             </View>
           )}
         </View>

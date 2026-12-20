@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 
 import EgzersizAraclari from '@/components/egzersiz-araclari';
+import { Konfeti } from '@/components/konfeti';
 import { egzersizGeriAl, egzersizTamamla, useIlerleme } from '@/lib/ilerleme';
 
 type Egzersiz = {
@@ -465,6 +466,7 @@ export default function Rehber() {
   const [seciliKat, setSeciliKat] = useState<(typeof KATEGORILER)[number]>('Tümü');
   const [arama, setArama] = useState('');
   const { bugunListe } = useIlerleme();
+  const [kutlama, setKutlama] = useState(0); // konfeti için sayaç
 
   useEffect(() => {
     if (params.id) {
@@ -487,6 +489,7 @@ export default function Rehber() {
   });
 
   return (
+    <View style={{ flex: 1 }}>
     <ScrollView contentContainerStyle={styles.kap}>
       <View style={styles.ustBanner}>
         <Text style={styles.bannerRozet}>FİZYOTERAPİ REHBERİ • {EGZERSIZLER.length} EGZERSİZ</Text>
@@ -558,7 +561,12 @@ export default function Rehber() {
                     <Text style={styles.tamamBtnYapildiYazi}>✓ Bugün tamamlandı (geri al)</Text>
                   </Pressable>
                 ) : (
-                  <Pressable onPress={() => egzersizTamamla(e.id)} style={styles.tamamBtn}>
+                  <Pressable
+                    onPress={() => {
+                      egzersizTamamla(e.id);
+                      setKutlama((k) => k + 1);
+                    }}
+                    style={styles.tamamBtn}>
                     <Text style={styles.tamamBtnYazi}>✓ Tamamladım</Text>
                   </Pressable>
                 )}
@@ -593,6 +601,8 @@ export default function Rehber() {
         </Text>
       </View>
     </ScrollView>
+    {kutlama > 0 && <Konfeti key={kutlama} bitince={() => setKutlama(0)} />}
+    </View>
   );
 }
 

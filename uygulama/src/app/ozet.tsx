@@ -1,5 +1,6 @@
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { AiKaliteKarti } from '@/components/ai-kalite-karti';
 import { KISA_EGZERSIZLER } from '@/data/egzersiz-listesi';
 import { GUNLUK_HEDEF, useKontrolOzeti } from '@/lib/ilerleme';
 
@@ -89,6 +90,9 @@ export default function KontrolOzeti() {
           cihazda saklanır.
         </Text>
       </View>
+
+      {/* Kullanıcıların AI cevaplarına verdiği puanlar */}
+      <AiKaliteKarti />
     </ScrollView>
   );
 }
