@@ -96,7 +96,7 @@ export default function KontrolOzeti() {
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
-    backgroundColor: '#F0FDFA',
+    backgroundColor: 'transparent', // hareketli arka plan görünsün
     paddingTop: Platform.OS === 'web' ? 136 : 56,
     paddingBottom: 48,
     paddingHorizontal: 16,

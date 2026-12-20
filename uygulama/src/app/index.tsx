@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 
 import AiMetin from '@/components/ai-metin';
+import { GirisAnimasyonu, LOGO_SURESI } from '@/components/giris-animasyonu';
 import IlerlemeKarti from '@/components/ilerleme-karti';
 import VucutHaritasi from '@/components/vucut-haritasi';
 import { metindekiEgzersizler } from '@/data/egzersiz-listesi';
@@ -107,6 +108,7 @@ const HIZLI_SORULAR = [
       contentContainerStyle={styles.kap}
       keyboardShouldPersistTaps="handled">
       {/* Üst Karşılama Kartı */}
+      <GirisAnimasyonu gecikme={LOGO_SURESI}>
       <View style={styles.heroKart}>
         <Text style={styles.heroRozet}>FİZYOASİSTAN • YAPAY ZEKA DESTEKLİ</Text>
         <Text style={styles.heroBaslik}>Evde Güvenli Egzersiz Asistanı</Text>
@@ -120,12 +122,17 @@ const HIZLI_SORULAR = [
           <Text style={styles.rehberBtnYazi}>▶ Videolu Egzersiz Rehberine Git</Text>
         </Pressable>
       </View>
+      </GirisAnimasyonu>
 
       {/* Günlük ilerleme ve rozetler */}
-      <IlerlemeKarti />
+      <GirisAnimasyonu gecikme={LOGO_SURESI + 150}>
+        <IlerlemeKarti />
+      </GirisAnimasyonu>
 
       {/* Vücut haritası */}
-      <VucutHaritasi />
+      <GirisAnimasyonu gecikme={LOGO_SURESI + 300}>
+        <VucutHaritasi />
+      </GirisAnimasyonu>
 
       {/* Hızlı Sorular */}
       <View style={styles.bolum}>
@@ -235,7 +242,7 @@ const styles = StyleSheet.create({
     padding: 18,
     paddingTop: Platform.OS === 'web' ? 136 : 20,
     gap: 16,
-    backgroundColor: '#F0F7F6',
+    backgroundColor: 'transparent', // hareketli arka plan görünsün
     flexGrow: 1,
     maxWidth: 780,
     width: '100%',

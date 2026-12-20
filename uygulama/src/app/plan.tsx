@@ -254,7 +254,7 @@ Lütfen öncelikle uygulamadaki egzersiz kartlarından uygun olanları seçerek,
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
-    backgroundColor: '#F0FDFA',
+    backgroundColor: 'transparent', // hareketli arka plan görünsün
     paddingTop: 136,
     paddingBottom: 40,
     paddingHorizontal: 16,

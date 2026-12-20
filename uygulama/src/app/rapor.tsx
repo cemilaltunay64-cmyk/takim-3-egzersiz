@@ -374,7 +374,7 @@ Lütfen çıktıyı şu 4 net başlık altında, sade ve profesyonel Türkçe il
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
-    backgroundColor: '#FFF1F2',
+    backgroundColor: 'transparent', // hareketli arka plan görünsün
     paddingTop: 136,
     paddingBottom: 48,
     paddingHorizontal: 16,

@@ -601,7 +601,7 @@ const styles = StyleSheet.create({
     padding: 18,
     paddingTop: Platform.OS === 'web' ? 136 : 20,
     gap: 14,
-    backgroundColor: '#F0F7F6',
+    backgroundColor: 'transparent', // hareketli arka plan görünsün
     flexGrow: 1,
     maxWidth: 780,
     width: '100%',
